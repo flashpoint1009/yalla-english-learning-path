@@ -4,6 +4,12 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import farida from "@/assets/farida-welcome.png.asset.json";
 import { assetUrl } from "@/lib/assetUrl";
+import sceneSchool from "@/assets/scene_school.jpg.asset.json";
+import sceneBus from "@/assets/scene_bus.jpg.asset.json";
+import sceneClass from "@/assets/scene_class.jpg.asset.json";
+import sceneRecess from "@/assets/scene_recess.jpg.asset.json";
+import sceneFamily from "@/assets/scene_family.jpg.asset.json";
+const sceneImages = [sceneSchool, sceneBus, sceneClass, sceneRecess, sceneFamily];
 import FaridaCelebration from "@/components/FaridaCelebration";
 import LessonAudio, { SentenceListenButton, VoiceSettingsRow, useLessonVoice } from "@/components/LessonAudio";
 import FaridaReminders from "@/components/FaridaReminders";
@@ -134,7 +140,7 @@ export default function Index() {
               {lessons.map((item, i) => {
                 const Icon = sceneIcons[i % sceneIcons.length];
                 const selected = lessonIndex === i;
-                return <Button key={item.id} variant="outline" onClick={() => selectLesson(i)} aria-pressed={selected} aria-label={`${item.title[lang]} · ${t.statuses[i] ?? item.subtitle[lang]}`} className={cn("h-auto min-w-0 flex-col items-start gap-3 whitespace-normal rounded-2xl border p-4 text-start", tileThemes[i % tileThemes.length], selected && "ring-2 ring-primary")}><span className="flex w-full items-center justify-between"><Icon size={22} strokeWidth={1.8} /><span className="text-xs opacity-70">{i + 1}</span></span><span className="text-sm font-semibold leading-5">{item.title[lang]}</span><span className="text-xs font-medium opacity-75">{t.statuses[i] ?? item.subtitle[lang]}</span></Button>;
+                return <Button key={item.id} variant="outline" onClick={() => selectLesson(i)} aria-pressed={selected} aria-label={`${item.title[lang]} · ${t.statuses[i] ?? item.subtitle[lang]}`} className={cn("h-auto min-w-0 flex-col items-start gap-2 overflow-hidden whitespace-normal rounded-2xl border p-0 pb-3 text-start", tileThemes[i % tileThemes.length], selected && "ring-2 ring-primary")}><span className="relative block aspect-[4/3] w-full overflow-hidden bg-muted"><img src={assetUrl(sceneImages[i % sceneImages.length].url)} alt="" loading="lazy" className="h-full w-full object-cover" /><span className="absolute start-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-card/90"><Icon size={15} strokeWidth={1.8} /></span></span><span className="px-3 text-sm font-semibold leading-5">{item.title[lang]}</span><span className="text-sm font-semibold leading-5">{item.title[lang]}</span><span className="px-3 text-xs font-medium opacity-75">{t.statuses[i] ?? item.subtitle[lang]}</span></Button>;
               })}
             </div>
           </section>
