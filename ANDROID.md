@@ -11,9 +11,9 @@
 ```sh
 npm install
 # مجلد android موجود بالفعل؛ لا تشغّل cap add android مرة أخرى.
-npx cap update android
 npm run build
 npx cap sync android
+npx cap update android
 npx cap run android
 ```
 
