@@ -1,10 +1,11 @@
 import { useCallback, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Coffee, Globe, Headphones, LockKeyhole, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Coffee, Globe, Headphones, LockKeyhole, MessageCircle, Sparkles, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import farida from "@/assets/farida-welcome.png.asset.json";
 
 import FaridaCelebration from "@/components/FaridaCelebration";
+import { playFarida } from "@/lib/faridaVoice";
 import LessonAudio from "@/components/LessonAudio";
 
 type Lang = "ar" | "en";
@@ -54,7 +55,7 @@ export default function Index() {
               <h2 className="mt-2 text-xl font-semibold leading-relaxed sm:text-2xl md:text-3xl">{t.headline}</h2>
               <p className="mt-2 max-w-md text-xs leading-6 sm:text-sm sm:leading-7 text-hero-foreground/80 md:text-base">{t.intro}</p>
               <div className="mt-4 flex flex-wrap items-center gap-3">
-                <Button variant="secondary" size="lg" onClick={goLesson} className="h-12 px-6 font-semibold">{t.start}<Arrow size={18} /></Button>
+                <Button variant="secondary" size="lg" onClick={() => { playFarida("welcome"); goLesson(); }} className="h-12 px-6 font-semibold">{t.start}<Arrow size={18} /></Button>
                 <span className="flex items-center gap-1.5 text-xs text-hero-foreground/75"><Clock3 size={14} />{t.small}</span>
               </div>
             </div>
@@ -94,8 +95,8 @@ export default function Index() {
               <div className="grid gap-2.5 sm:grid-cols-2" dir="ltr">
                 {choices.map((choice, i) => <Button key={choice} variant="outline" disabled={checked} onClick={() => setPick(i)} aria-pressed={pick === i} className={cn("min-h-14 h-auto justify-start gap-3 whitespace-normal rounded-2xl border-2 border-border bg-background px-3 py-3 text-start font-latin text-sm disabled:opacity-100", pick === i && "border-primary bg-primary/5 text-primary ring-1 ring-primary", checked && i === 0 && "border-success bg-success-soft text-success", checked && pick === i && i !== 0 && "border-destructive text-destructive")}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-current/20 bg-card text-xs">{checked && i === 0 ? <Check size={14} /> : String.fromCharCode(65 + i)}</span>{choice}</Button>)}
               </div>
-              {checked && <div role="status" className={cn("mt-5 rounded-md p-4 text-sm", pick === 0 ? "bg-success-soft text-success" : "bg-secondary/10 text-foreground")}><p className="flex items-center gap-2 font-semibold"><CheckCircle2 size={18} />{pick === 0 ? t.right : t.wrong}</p>{pick !== 0 && <p dir="ltr" className="mt-2 font-latin">One coffee, please</p>}<p className="mt-2 leading-6">{t.explanation}</p></div>}
-              <div className="mt-5 flex justify-end"><Button disabled={pick === null} onClick={() => { if (checked) { setChecked(false); setPick(null); setCelebrating(false); } else { setChecked(true); setCelebrating(pick === 0); } }} className="h-12 w-full rounded-full px-6 sm:w-auto">{checked ? t.again : t.check}{checked ? <Arrow size={16} /> : <Check size={16} />}</Button></div>
+              {checked && <div role="status" className={cn("mt-5 rounded-md p-4 text-sm", pick === 0 ? "bg-success-soft text-success" : "bg-secondary/10 text-foreground")}><p className="flex items-center gap-2 font-semibold"><CheckCircle2 size={18} />{pick === 0 ? t.right : t.wrong}</p>{pick !== 0 && <p dir="ltr" className="mt-2 font-latin">One coffee, please</p>}<p className="mt-2 leading-6">{t.explanation}</p><Button variant="outline" size="sm" onClick={() => playFarida("oneCoffee")} className="mt-3 rounded-full bg-card"><Volume2 size={14} />{ar ? "اسمعها بصوت فريدة" : "Hear it from Farida"}</Button></div>}
+              <div className="mt-5 flex justify-end"><Button disabled={pick === null} onClick={() => { if (checked) { setChecked(false); setPick(null); setCelebrating(false); } else { setChecked(true); setCelebrating(pick === 0); playFarida(pick === 0 ? "correct" : "wrong"); } }} className="h-12 w-full rounded-full px-6 sm:w-auto">{checked ? t.again : t.check}{checked ? <Arrow size={16} /> : <Check size={16} />}</Button></div>
             </div>
           </div>
           <aside className="flex flex-col justify-center border-t-2 border-accent py-6 md:px-5">

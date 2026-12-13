@@ -4,4 +4,4 @@
 - Import generated character media through asset JSON pointers so app imagery remains CDN-backed.
 - Keep answer celebrations in a separate dismissible, timed overlay that does not block lesson controls and respects reduced motion.
 - Use installed speech-synthesis voices for lesson audio; enable only accents with matching voices and never silently substitute another accent.
-- Keep the optional softer voice tone as a pitch adjustment of the selected device voice, not a claimed child recording, so voice availability stays honest.
+- Keep the optional softer voice tone as a pitch adjustment of the selected device voice, not a claimed child recording, so voice availability stays honest.- Lesson moments play real recorded Farida clips via src/lib/faridaVoice.ts (asset pointers), keeping device TTS for other sentences.
