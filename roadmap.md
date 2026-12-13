@@ -8,6 +8,6 @@
 - [x] Replace rectangular lesson tiles with cheerful balloon circles and refresh the sample exercise.
 - [x] Add an optional softer Farida voice tone and verify voice/accent playback.
 - [x] Switch lessons to school/bus/family scenes and wire split Farida clips.
-- [ ] Transcribe Track 69/71 with word timings and cut complete clips for five lessons.
-- [ ] Build five selectable lesson scenes with their own questions and Farida audio.
-- [ ] Verify every lesson, answer flow, audio clip, responsive layout, and existing tests.
+- [x] Transcribe Track 69/71 with word timings and cut complete clips for five lessons.
+- [x] Build five selectable lesson scenes with their own questions and Farida audio.
+- [x] Verify every lesson, answer flow, audio clip, responsive layout, and existing tests.

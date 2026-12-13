@@ -57,6 +57,10 @@ export const faridaClips = {
 export type FaridaClip = keyof typeof faridaClips;
 
 let current: HTMLAudioElement | null = null;
+export function stopFarida() {
+  current?.pause();
+  current = null;
+}
 export function playFarida(clip: FaridaClip) {
   current?.pause();
   current = new Audio(faridaClips[clip]);

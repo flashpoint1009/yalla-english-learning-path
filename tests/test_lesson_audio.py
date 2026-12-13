@@ -33,7 +33,7 @@ class LessonAudioTests(unittest.TestCase):
         self.page.goto('http://localhost:8080/',wait_until='networkidle')
         self.choose('الصوت','British Oliver')
         self.page.get_by_role('button',name='اسمع الجملة',exact=True).click()
-        self.assertEqual(self.page.evaluate('audioCalls.at(-1)'),{'lang':'en-GB','voice':'gb2','text':'Good morning','pitch':1.25})
+        self.assertEqual(self.page.evaluate('audioCalls.at(-1)'),{'lang':'en-GB','voice':'gb2','text':'Good morning!','pitch':1.25})
         self.choose('اللكنة','أمريكية')
         self.page.get_by_role('button',name='اسمع الجملة',exact=True).click()
         self.assertEqual(self.page.evaluate('audioCalls.at(-1).voice'),'us1')
@@ -57,6 +57,13 @@ class LessonAudioTests(unittest.TestCase):
         self.page.get_by_role('button',name='اسمع الجملة',exact=True).click()
         self.assertEqual(self.page.evaluate('audioCalls.at(-1).pitch'),1)
         self.assertEqual(self.page.evaluate('audioCalls.at(-1).lang'),'en-GB')
+
+    def test_sentence_audio_follows_the_current_lesson_moment(self):
+        self.page.add_init_script(VOICES)
+        self.page.goto('http://localhost:8080/',wait_until='networkidle')
+        self.page.get_by_role('button',name='الموقف الجاي',exact=True).click()
+        self.page.get_by_role('button',name='اسمع الجملة',exact=True).click()
+        self.assertEqual(self.page.evaluate('audioCalls.at(-1).text'),'How are you?')
 
     def test_unavailable_accents_disabled(self):
         self.page.add_init_script(VOICES.replace('getVoices:()=>voices',"getVoices:()=>voices.filter(v=>v.lang==='en-GB')"))

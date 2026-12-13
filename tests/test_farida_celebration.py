@@ -10,19 +10,20 @@ class FaridaCelebrationTests(unittest.TestCase):
         self.page = self.browser.new_page(viewport={"width": 394, "height": 674})
         self.page.goto('http://localhost:8080/', wait_until='networkidle')
         self.page.get_by_role('button', name='يلا نبدأ سوا').click()
+        self.page.get_by_role('button', name='سؤال الدرس', exact=True).click()
 
     def tearDown(self):
         self.browser.close()
         self.playwright.stop()
 
     def test_correct_answer_celebrates_and_retry_clears(self):
-        self.page.get_by_role('button', name='A Good morning').click()
+        self.page.get_by_role('button', name="A I'm fine, thank you!").click()
         self.page.get_by_role('button', name='اتأكد من إجابتي').click()
         celebration = self.page.get_by_test_id('farida-celebration')
         celebration.wait_for(state='visible')
         self.page.get_by_role('button', name='نجرب تاني').click()
         self.assertEqual(celebration.count(), 0)
-        self.page.get_by_role('button', name='A Good morning').click()
+        self.page.get_by_role('button', name="A I'm fine, thank you!").click()
         self.page.get_by_role('button', name='اتأكد من إجابتي').click()
         celebration.wait_for(state='visible')
         self.page.get_by_role('button', name='اقفل الاحتفال').click()
@@ -35,7 +36,7 @@ class FaridaCelebrationTests(unittest.TestCase):
         self.assertEqual(self.page.get_by_test_id('farida-celebration').count(), 0)
 
     def test_celebration_automatically_disappears(self):
-        self.page.get_by_role('button', name='A Good morning').click()
+        self.page.get_by_role('button', name="A I'm fine, thank you!").click()
         self.page.get_by_role('button', name='اتأكد من إجابتي').click()
         celebration = self.page.get_by_test_id('farida-celebration')
         celebration.wait_for(state='visible')

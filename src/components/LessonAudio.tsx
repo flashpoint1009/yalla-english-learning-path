@@ -34,11 +34,17 @@ export default function LessonAudio({ arabic, text }: { arabic: boolean; text: s
     return () => { synth.removeEventListener("voiceschanged", update); synth.cancel(); };
   }, [supported]);
 
+  useEffect(() => {
+    if (supported) window.speechSynthesis.cancel();
+    setPlaying(false);
+    setError(false);
+  }, [text, supported]);
+
   const stop = () => { if (supported) window.speechSynthesis.cancel(); setPlaying(false); setError(false); };
   const play = () => {
     if (!supported || !selected) return;
     stop();
-    const utterance = new SpeechSynthesisUtterance("Good morning");
+    const utterance = new SpeechSynthesisUtterance(text);
     utterance.voice = selected;
     utterance.lang = accent;
     utterance.rate = 0.8;

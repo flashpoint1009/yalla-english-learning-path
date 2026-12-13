@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import farida from "@/assets/farida-welcome.png.asset.json";
 import FaridaCelebration from "@/components/FaridaCelebration";
-import { playFarida } from "@/lib/faridaVoice";
+import { playFarida, stopFarida } from "@/lib/faridaVoice";
 import LessonAudio from "@/components/LessonAudio";
 import { lessons } from "@/lib/lessons";
 
@@ -47,6 +47,7 @@ export default function Index() {
   const goQuiz = () => {
     setStage("quiz"); resetAnswer();
     if (lesson.question.questionClip) playFarida(lesson.question.questionClip);
+    else stopFarida();
   };
   const nextMoment = () => {
     if (momentIndex < lesson.moments.length - 1) {
@@ -141,13 +142,13 @@ export default function Index() {
                   <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-between"><Button variant="outline" onClick={goQuiz} className="h-12 rounded-full">{t.skip}</Button><Button onClick={nextMoment} className="h-12 rounded-full px-6">{momentIndex < lesson.moments.length - 1 ? t.next : t.toQuiz}<Arrow size={16} /></Button></div>
                 </> : <>
                   <div className="flex items-center gap-3"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-peach"><img src={farida.url} alt="" className="absolute -top-1 left-1/2 w-[85px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-primary">{t.questionTitle}</p><h3 className="mt-1 text-lg font-semibold leading-7">{ar ? lesson.question.arabic : lesson.question.english}</h3></div></div>
-                  <div className="question-bubble relative my-5 rounded-[22px] border border-accent/60 bg-accent/20 px-5 py-5 text-center"><p dir="ltr" className="font-latin text-lg font-semibold">{lesson.question.choices[lesson.question.answer]}</p></div>
+                  <div className="question-bubble relative my-5 rounded-[22px] border border-accent/60 bg-accent/20 px-5 py-5 text-center"><p className="text-lg font-semibold">{ar ? "اختار الإجابة الصح" : "Choose the correct answer"}</p></div>
                   {lesson.question.questionClip && <Button variant="secondary" onClick={() => playFarida(lesson.question.questionClip!)} className="mb-4 w-full rounded-full"><Volume2 size={17} />{t.listenFarida}</Button>}
                   <LessonAudio arabic={ar} text={lesson.question.choices[lesson.question.answer]} />
                   <div className="grid gap-2.5 sm:grid-cols-2" dir="ltr">
                     {lesson.question.choices.map((choice, i) => <Button key={choice} variant="outline" disabled={checked} onClick={() => setPick(i)} aria-pressed={pick === i} className={cn("min-h-14 h-auto justify-start gap-3 whitespace-normal rounded-2xl border-2 border-border bg-background px-3 py-3 text-start font-latin text-sm disabled:opacity-100", pick === i && "border-primary bg-primary/5 text-primary ring-1 ring-primary", checked && i === lesson.question.answer && "border-success bg-success-soft text-success", checked && pick === i && i !== lesson.question.answer && "border-destructive text-destructive")}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-current/20 bg-card text-xs">{checked && i === lesson.question.answer ? <Check size={14} /> : String.fromCharCode(65 + i)}</span>{choice}</Button>)}
                   </div>
-                  {checked && <div role="status" className={cn("mt-5 rounded-md p-4 text-sm", pick === lesson.question.answer ? "bg-success-soft text-success" : "bg-secondary/10 text-foreground")}><p className="flex items-center gap-2 font-semibold"><CheckCircle2 size={18} />{pick === lesson.question.answer ? t.right : t.wrong}</p>{pick !== lesson.question.answer && <p dir="ltr" className="mt-2 font-latin">{lesson.question.choices[lesson.question.answer]}</p>}<p className="mt-2 leading-6">{lesson.question.explanation[lang]}</p><div className="mt-3 flex flex-wrap gap-2"><Button variant="outline" size="sm" onClick={() => playFarida(lesson.question.answerClip)} className="rounded-full bg-card"><Volume2 size={14} />{t.hearAnswer}</Button>{pick === lesson.question.answer && lessonIndex < lessons.length - 1 && <Button size="sm" onClick={() => selectLesson(lessonIndex + 1, false)} className="rounded-full">{t.nextLesson}<Arrow size={14} /></Button>}{pick === lesson.question.answer && lessonIndex === lessons.length - 1 && <span className="text-xs font-semibold">{t.finished}</span>}</div></div>}
+                  {checked && <div role="status" className={cn("mt-5 rounded-md p-4 text-sm", pick === lesson.question.answer ? "bg-success-soft text-success" : "bg-secondary/10 text-foreground")}><p className="flex items-center gap-2 font-semibold"><CheckCircle2 size={18} />{pick === lesson.question.answer ? t.right : t.wrong}</p>{pick !== lesson.question.answer && <p dir="ltr" className="mt-2 font-latin">{lesson.question.choices[lesson.question.answer]}</p>}<p className="mt-2 leading-6">{lesson.question.explanation[lang]}</p><div className="mt-3 flex flex-wrap gap-2"><Button variant="outline" size="sm" onClick={() => playFarida(lesson.question.answerClip)} className="rounded-full bg-card"><Volume2 size={14} />{t.hearAnswer}</Button>{pick === lesson.question.answer && lessonIndex < lessons.length - 1 && <Button size="sm" onClick={() => selectLesson(lessonIndex + 1)} className="rounded-full">{t.nextLesson}<Arrow size={14} /></Button>}{pick === lesson.question.answer && lessonIndex === lessons.length - 1 && <span className="text-xs font-semibold">{t.finished}</span>}</div></div>}
                   <div className="mt-5 flex justify-end"><Button disabled={pick === null} onClick={checkAnswer} className="h-12 w-full rounded-full px-6 sm:w-auto">{checked ? t.again : t.check}{checked ? <Arrow size={16} /> : <Check size={16} />}</Button></div>
                 </>}
               </div>
