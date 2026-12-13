@@ -35,6 +35,19 @@
     --input: 180 20% 83%;
     --ring: 174 72% 29%;
     --radius: 0.5rem;
+    --lesson-cream: 45 82% 93%;
+    --lesson-cream-line: 43 64% 85%;
+    --lesson-caption: 34 44% 51%;
+    --lesson-ink: 169 61% 21%;
+    --lesson-soft: 162 30% 96%;
+    --lesson-line: 155 24% 91%;
+    --lesson-chip: 168 45% 30%;
+    --lesson-muted: 165 13% 40%;
+    --lesson-faint: 162 11% 50%;
+    --lesson-next: 158 35% 93%;
+    --lesson-next-line: 159 33% 85%;
+    --lesson-orange-from: 22 86% 60%;
+    --lesson-orange-to: 21 81% 54%;
   }
 }
 @layer base {
@@ -98,4 +111,15 @@
   .journey-tile:hover:not(:disabled) { transform: none; }
   .balloon-button { transition: none; }
   .balloon-button:hover:not(:disabled) { transform: none; }
+}
+
+@layer components {
+  .sentence-card { background: radial-gradient(120% 90% at 50% 42%, hsl(0 0% 100% / .75), transparent 62%), hsl(var(--lesson-cream)); box-shadow: 0 18px 36px -18px hsl(31 66% 54% / .55); }
+  .farida-listen { background: linear-gradient(180deg, hsl(var(--lesson-orange-from)), hsl(var(--lesson-orange-to))); box-shadow: 0 16px 28px -12px hsl(21 81% 54% / .72); }
+  .lesson-bottom { box-shadow: 0 -10px 30px -16px hsl(169 61% 21% / .28); }
+  .wave-bar { transform-origin: center; }
+  .is-playing .wave-bar { animation: wave .9s ease-in-out infinite; }
+  .is-playing .wave-bar:nth-child(2) { animation-delay: .15s; } .is-playing .wave-bar:nth-child(3) { animation-delay: .3s; }
+  @keyframes wave { 50% { transform: scaleY(.45); } }
+  @media (prefers-reduced-motion: reduce) { .is-playing .wave-bar { animation: none; } }
 }

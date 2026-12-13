@@ -19,6 +19,7 @@ export default {
         hero: { DEFAULT: "hsl(var(--hero))", foreground: "hsl(var(--hero-foreground))" },
         success: { DEFAULT: "hsl(var(--success))", soft: "hsl(var(--success-soft))" },
         lilac: { DEFAULT: "hsl(var(--lilac))", foreground: "hsl(var(--lilac-foreground))" },
+        lesson: { cream: "hsl(var(--lesson-cream))", "cream-line": "hsl(var(--lesson-cream-line))", caption: "hsl(var(--lesson-caption))", ink: "hsl(var(--lesson-ink))", soft: "hsl(var(--lesson-soft))", line: "hsl(var(--lesson-line))", chip: "hsl(var(--lesson-chip))", muted: "hsl(var(--lesson-muted))", faint: "hsl(var(--lesson-faint))", next: "hsl(var(--lesson-next))", "next-line": "hsl(var(--lesson-next-line))" },
         peach: { DEFAULT: "hsl(var(--peach))", foreground: "hsl(var(--peach-foreground))" },
         sky: { DEFAULT: "hsl(var(--sky))", foreground: "hsl(var(--sky-foreground))" },
         border: "hsl(var(--border))",

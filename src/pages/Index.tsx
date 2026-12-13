@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
-import { Apple, ArrowLeft, ArrowRight, BookOpen, Bus, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Globe, IceCreamCone, MessageCircle, Pencil, Sparkles, Volume2 } from "lucide-react";
+import { Apple, ArrowLeft, ArrowRight, BookOpen, Bus, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, HelpCircle, Globe, IceCreamCone, MessageCircle, Pencil, Sparkles, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import farida from "@/assets/farida-welcome.png.asset.json";
 import { assetUrl } from "@/lib/assetUrl";
 import FaridaCelebration from "@/components/FaridaCelebration";
-import LessonAudio from "@/components/LessonAudio";
+import LessonAudio, { SentenceListenButton, VoiceSettingsRow, useLessonVoice } from "@/components/LessonAudio";
 import FaridaReminders from "@/components/FaridaReminders";
 import { useStudio } from "@/lib/studioStore";
 import { eventRule, playRule, stopStudioAudio, type StudioLesson } from "@/lib/studioModel";
@@ -39,12 +39,15 @@ export default function Index() {
   const [pick, setPick] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
+  const [faridaPlaying, setFaridaPlaying] = useState(false);
   const closeCelebration = useCallback(() => setCelebrating(false), []);
   const t = copy[lang];
   const ar = lang === "ar";
   const lesson = lessons[lessonIndex] ?? lessons[0] ?? data.lessons[0];
   const moment = lesson.moments[momentIndex] ?? lesson.moments[0];
+  const voice = useLessonVoice(moment.phrase);
   useEffect(() => () => stopStudioAudio(), []);
+  useEffect(() => setFaridaPlaying(false), [momentIndex, lessonIndex, stage]);
   const playEvent = (item: StudioLesson, event: string, fallback: Parameters<typeof eventRule>[2], text: string, manual = false, automatic = true, ended?: () => void) => playRule(eventRule(item, event, fallback, automatic), text, manual, () => toast.error(ar ? "الصوت مش متاح دلوقتي" : "Audio unavailable"), ended);
   const Arrow = ar ? ArrowLeft : ArrowRight;
   const Chevron = ar ? ChevronLeft : ChevronRight;
@@ -144,19 +147,34 @@ export default function Index() {
                 <Button variant="outline" size="sm" onClick={() => playEvent(lesson, "intro", lesson.introClip, lesson.title.en, true)} className="rounded-full bg-card text-primary"><Volume2 size={15} />{t.introButton}</Button>
               </div>
               <div className="px-5 py-6 sm:px-7">
-                <div className="mb-5 flex items-center gap-2" aria-label={`${stage === "quiz" ? lesson.moments.length + 1 : momentIndex + 1} ${t.of} ${lesson.moments.length + 1}`}>
-                  {[...lesson.moments, null].map((_, i) => {
-                    const current = stage === "quiz" ? lesson.moments.length : momentIndex;
-                    return <span key={i} className={cn("h-2 flex-1 rounded-full bg-muted", i <= current && "bg-primary")} />;
-                  })}
-                </div>
+                {stage === "quiz" && <div className="mb-5 flex items-center gap-2" aria-label={`${lesson.moments.length + 1} ${t.of} ${lesson.moments.length + 1}`}>
+                  {[...lesson.moments, null].map((_, i) => <span key={i} className="h-2 flex-1 rounded-full bg-primary" />)}
+                </div>}
 
                 {stage === "moments" ? <>
-                  <div className="flex items-center gap-3"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-peach"><img src={assetUrl(farida.url)} alt="" className="absolute -top-1 left-1/2 w-[85px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-primary">{t.moment} {momentIndex + 1} {t.of} {lesson.moments.length}</p><h3 className="mt-1 text-lg font-semibold leading-7">{ar ? moment.arabic : moment.english}</h3></div></div>
-                  <div className="question-bubble relative my-5 rounded-[22px] border border-accent/60 bg-accent/20 px-5 py-6 text-center"><p dir="ltr" className="font-latin text-xl font-semibold">{moment.phrase}</p></div>
-                  <Button variant="secondary" onClick={() => playEvent(lesson, `moment:${momentIndex}`, moment.clip, moment.phrase, true)} className="mb-4 w-full rounded-full"><Volume2 size={17} />{t.listenFarida}</Button>
-                  <LessonAudio arabic={ar} text={moment.phrase} />
-                  <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-between"><Button variant="outline" onClick={goQuiz} className="h-12 rounded-full">{t.skip}</Button><Button onClick={nextMoment} className="h-12 rounded-full px-6">{momentIndex < lesson.moments.length - 1 ? t.next : t.toQuiz}<Arrow size={16} /></Button></div>
+                  <div className="flex h-14 items-center justify-between gap-3">
+                    <button type="button" onClick={() => document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" })} aria-label={t.learn} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] border border-lesson-line bg-lesson-soft text-lesson-chip focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{ar ? <ArrowRight size={18} /> : <ArrowLeft size={18} />}</button>
+                    <div className="flex flex-col items-center" aria-label={`${momentIndex + 1} ${t.of} ${lesson.moments.length + 1}`}>
+                      <div className="flex gap-[5px]">{lesson.moments.map((_, i) => <span key={i} className={cn("h-[5px] w-[34px] rounded-full", i <= momentIndex ? "bg-secondary" : "bg-lesson-line")} />)}</div>
+                      <p className="mt-[7px] text-[10.5px] font-bold text-lesson-muted">{t.moment} {momentIndex + 1} {t.of} {lesson.moments.length}</p>
+                    </div>
+                    <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full border-[1.5px] border-lesson-cream-line bg-lesson-cream"><img src={assetUrl(farida.url)} alt="" className="h-full w-full object-cover object-top" /></div>
+                  </div>
+                  <p className="mb-[18px] mt-3.5 text-[15.5px] font-semibold leading-[1.72] text-lesson-muted">{ar ? moment.arabic : moment.english}</p>
+                  <div className="sentence-card relative flex min-h-[262px] flex-col items-center justify-center rounded-[28px] border border-lesson-cream-line p-5 pb-16">
+                    <span className="absolute start-5 top-4 text-[9.5px] font-extrabold text-lesson-caption">{ar ? "الجملة" : "Sentence"}</span>
+                    <p dir="ltr" style={{ unicodeBidi: "isolate" }} className="text-center font-latin text-[32px] font-extrabold leading-tight tracking-[-0.7px] text-lesson-ink min-[390px]:text-[40px]">{moment.phrase}</p>
+                    <div className="absolute inset-x-0 bottom-[22px] flex justify-center"><SentenceListenButton voice={voice} arabic={ar} /></div>
+                  </div>
+                  <button type="button" onClick={() => { setFaridaPlaying(true); playEvent(lesson, `moment:${momentIndex}`, moment.clip, moment.phrase, true, true, () => setFaridaPlaying(false)); window.setTimeout(() => setFaridaPlaying(false), 8000); }} className={cn("farida-listen mt-4 flex h-[60px] w-full items-center justify-center gap-[11px] rounded-[20px] text-[18.5px] font-extrabold text-secondary-foreground transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-[.985]", faridaPlaying && "is-playing")}>
+                    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" className="fill-current"><rect className="wave-bar" x="4" y="8" width="3" height="8" rx="1.5" /><rect className="wave-bar" x="10.5" y="4" width="3" height="16" rx="1.5" /><rect className="wave-bar" x="17" y="7" width="3" height="10" rx="1.5" /></svg>{t.listenFarida}
+                  </button>
+                  <VoiceSettingsRow voice={voice} arabic={ar} />
+                  <div className="lesson-bottom -mx-5 mt-6 rounded-t-[26px] bg-card px-5 pb-3 pt-[18px] sm:-mx-7 sm:px-7">
+                    <button type="button" onClick={nextMoment} className="flex h-14 w-full items-center justify-center gap-2 rounded-[18px] border border-lesson-next-line bg-lesson-next text-[17px] font-extrabold text-lesson-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{momentIndex < lesson.moments.length - 1 ? t.next : t.toQuiz}<Arrow size={18} /></button>
+                    <button type="button" onClick={goQuiz} className="mt-1 flex h-[42px] min-h-[48px] w-full items-center justify-center gap-1.5 text-sm font-bold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"><HelpCircle size={15} className="opacity-55" />{t.skip}</button>
+                    <div className="mt-1 flex justify-center gap-1.5">{lesson.moments.map((_, i) => <span key={i} className={cn("h-1.5 rounded-full", i === momentIndex ? "w-5 bg-primary" : "w-1.5 bg-lesson-line")} />)}</div>
+                  </div>
                 </> : <>
                   <div className="flex items-center gap-3"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-peach"><img src={assetUrl(farida.url)} alt="" className="absolute -top-1 left-1/2 w-[85px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-primary">{t.questionTitle}</p><h3 className="mt-1 text-lg font-semibold leading-7">{ar ? lesson.question.arabic : lesson.question.english}</h3></div></div>
                   <div className="question-bubble relative my-5 rounded-[22px] border border-accent/60 bg-accent/20 px-5 py-5 text-center"><p className="text-lg font-semibold">{ar ? "اختار الإجابة الصح" : "Choose the correct answer"}</p></div>
