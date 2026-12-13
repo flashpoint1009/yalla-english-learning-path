@@ -15,3 +15,6 @@
 - [x] Connect saved lessons to student view and verify authoring-to-playback flow.
 - [x] Create Farida social share image and wire share metadata.
 - [x] Improve public SEO metadata, sitemap and authoring-page indexing rules; verify outputs.
+- [x] Prepare Capacitor Android project and restore bundled Farida notification audio through sync hooks.
+- [x] Add permission-gated daily reminder controls and verify scheduling/cancellation rules with tests and simulated Android UI.
+- [ ] Verify actual APK installation and audible delivery on Android (requires Android SDK/device outside this sandbox).

@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import farida from "@/assets/farida-welcome.png.asset.json";
 import FaridaCelebration from "@/components/FaridaCelebration";
 import LessonAudio from "@/components/LessonAudio";
+import FaridaReminders from "@/components/FaridaReminders";
 import { useStudio } from "@/lib/studioStore";
 import { eventRule, playRule, stopStudioAudio, type StudioLesson } from "@/lib/studioModel";
 import { Link, useSearchParams } from "react-router-dom";
@@ -91,7 +92,7 @@ export default function Index() {
             <a href="#journey" className="flex items-center gap-2 font-semibold text-primary"><BookOpen size={17} />{t.learn}</a>
             <a href="#scene" className="text-muted-foreground">{t.practice}</a>
           </nav>
-          <div className="flex items-center gap-2"><Button variant="ghost" size="sm" asChild><Link to="/builder"><Pencil size={15} />{ar ? "الاستوديو" : "Studio"}</Link></Button><Button variant="outline" size="sm" onClick={() => setLang(ar ? "en" : "ar")} className="gap-2 border-border bg-card"><Globe size={15} />{ar ? "English" : "عربي"}</Button></div>
+          <div className="flex items-center gap-1"><FaridaReminders arabic={ar} /><Button variant="ghost" size="sm" asChild><Link to="/builder"><Pencil size={15} /><span className="hidden min-[400px]:inline">{ar ? "الاستوديو" : "Studio"}</span><span className="sr-only min-[400px]:hidden">{ar ? "الاستوديو" : "Studio"}</span></Link></Button><Button variant="outline" size="sm" onClick={() => setLang(ar ? "en" : "ar")} className="gap-2 border-border bg-card"><Globe size={15} />{ar ? "English" : "عربي"}</Button></div>
         </div>
       </header>
 

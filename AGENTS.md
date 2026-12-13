@@ -12,3 +12,6 @@
 
 - Keep social preview fallbacks and structured site data in the static HTML head; route canonical and indexing directives use Helmet so authoring and draft previews are excluded from search.
 - Include only public learner routes in the sitemap; no-index tags are discovery hints, never access controls.
+- Use Capacitor for native Android; the preview server is development-only and must be removed before store release.
+- Keep Android reminders local and permission-gated with a versioned audio channel; restore the bundled Farida asset during sync because Android sound resources cannot be remote URLs.
+- Store reminder times in native Preferences and reconcile pending notifications; do not imply remote push, exact delivery or browser custom notification sounds.
