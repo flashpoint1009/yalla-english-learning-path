@@ -14,6 +14,7 @@ export default {
       },
     },
     extend: {
+      fontFamily: { display: ["\"Baloo Bhaijaan 2\"", "Fredoka", "sans-serif"], latin: ["Fredoka", "sans-serif"] },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
