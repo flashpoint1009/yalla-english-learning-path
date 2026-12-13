@@ -18,3 +18,4 @@
 - [x] Prepare Capacitor Android project and restore bundled Farida notification audio through sync hooks.
 - [x] Add permission-gated daily reminder controls and verify scheduling/cancellation rules with tests and simulated Android UI.
 - [ ] Verify actual APK installation and audible delivery on Android (requires Android SDK/device outside this sandbox).
+- [x] Build installable Android APK from this sandbox and hand it to the user.

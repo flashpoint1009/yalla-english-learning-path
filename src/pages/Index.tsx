@@ -3,6 +3,7 @@ import { Apple, ArrowLeft, ArrowRight, BookOpen, Bus, Check, CheckCircle2, Chevr
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import farida from "@/assets/farida-welcome.png.asset.json";
+import { assetUrl } from "@/lib/assetUrl";
 import FaridaCelebration from "@/components/FaridaCelebration";
 import LessonAudio from "@/components/LessonAudio";
 import FaridaReminders from "@/components/FaridaReminders";
@@ -110,7 +111,7 @@ export default function Index() {
               </div>
             </div>
             <div className="relative mx-auto h-[310px] w-full max-w-[460px] sm:h-[440px] md:h-[480px]">
-              <img src={farida.url} alt={ar ? "فريدة، بنوتة مصرية كرتونية بتلوح بإيدها" : "Farida, a cheerful Egyptian cartoon girl waving"} className="farida-character absolute inset-x-0 bottom-0 mx-auto h-full w-full object-contain" />
+              <img src={assetUrl(farida.url)} alt={ar ? "فريدة، بنوتة مصرية كرتونية بتلوح بإيدها" : "Farida, a cheerful Egyptian cartoon girl waving"} className="farida-character absolute inset-x-0 bottom-0 mx-auto h-full w-full object-contain" />
               <div className="absolute end-0 top-12 rotate-3 rounded-lg bg-card px-3 py-2 text-xs font-semibold text-primary shadow-sm sm:top-14">{t.speech}<span className="ms-1">✌️</span></div>
               <div dir="ltr" className="absolute start-0 bottom-12 -rotate-6 rounded-lg border border-hero-foreground/25 bg-hero px-3 py-2 font-latin text-sm text-accent sm:bottom-20">Hello, world! ✨</div>
             </div>
@@ -151,13 +152,13 @@ export default function Index() {
                 </div>
 
                 {stage === "moments" ? <>
-                  <div className="flex items-center gap-3"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-peach"><img src={farida.url} alt="" className="absolute -top-1 left-1/2 w-[85px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-primary">{t.moment} {momentIndex + 1} {t.of} {lesson.moments.length}</p><h3 className="mt-1 text-lg font-semibold leading-7">{ar ? moment.arabic : moment.english}</h3></div></div>
+                  <div className="flex items-center gap-3"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-peach"><img src={assetUrl(farida.url)} alt="" className="absolute -top-1 left-1/2 w-[85px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-primary">{t.moment} {momentIndex + 1} {t.of} {lesson.moments.length}</p><h3 className="mt-1 text-lg font-semibold leading-7">{ar ? moment.arabic : moment.english}</h3></div></div>
                   <div className="question-bubble relative my-5 rounded-[22px] border border-accent/60 bg-accent/20 px-5 py-6 text-center"><p dir="ltr" className="font-latin text-xl font-semibold">{moment.phrase}</p></div>
                   <Button variant="secondary" onClick={() => playEvent(lesson, `moment:${momentIndex}`, moment.clip, moment.phrase, true)} className="mb-4 w-full rounded-full"><Volume2 size={17} />{t.listenFarida}</Button>
                   <LessonAudio arabic={ar} text={moment.phrase} />
                   <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-between"><Button variant="outline" onClick={goQuiz} className="h-12 rounded-full">{t.skip}</Button><Button onClick={nextMoment} className="h-12 rounded-full px-6">{momentIndex < lesson.moments.length - 1 ? t.next : t.toQuiz}<Arrow size={16} /></Button></div>
                 </> : <>
-                  <div className="flex items-center gap-3"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-peach"><img src={farida.url} alt="" className="absolute -top-1 left-1/2 w-[85px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-primary">{t.questionTitle}</p><h3 className="mt-1 text-lg font-semibold leading-7">{ar ? lesson.question.arabic : lesson.question.english}</h3></div></div>
+                  <div className="flex items-center gap-3"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-peach"><img src={assetUrl(farida.url)} alt="" className="absolute -top-1 left-1/2 w-[85px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-primary">{t.questionTitle}</p><h3 className="mt-1 text-lg font-semibold leading-7">{ar ? lesson.question.arabic : lesson.question.english}</h3></div></div>
                   <div className="question-bubble relative my-5 rounded-[22px] border border-accent/60 bg-accent/20 px-5 py-5 text-center"><p className="text-lg font-semibold">{ar ? "اختار الإجابة الصح" : "Choose the correct answer"}</p></div>
                   {(lesson.question.questionClip || lesson.audio.quiz) && <Button variant="secondary" onClick={() => playEvent(lesson, "quiz", lesson.question.questionClip ?? "welcome", lesson.question.english, true)} className="mb-4 w-full rounded-full"><Volume2 size={17} />{t.listenFarida}</Button>}
                   <LessonAudio arabic={ar} text={lesson.question.choices[lesson.question.answer]} />
@@ -170,7 +171,7 @@ export default function Index() {
               </div>
             </div>
             <aside className="flex flex-col justify-center border-t-2 border-accent py-6 md:px-5">
-              <div className="flex items-center gap-3"><div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-accent/35"><img src={farida.url} alt="" className="absolute -top-1 left-1/2 w-[140px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-muted-foreground">{t.note}</p><h2 className="mt-1 text-xl font-semibold">{t.bottom}</h2></div></div>
+              <div className="flex items-center gap-3"><div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-accent/35"><img src={assetUrl(farida.url)} alt="" className="absolute -top-1 left-1/2 w-[140px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-muted-foreground">{t.note}</p><h2 className="mt-1 text-xl font-semibold">{t.bottom}</h2></div></div>
               <blockquote className="mt-5 border-s-2 border-secondary ps-4 text-base leading-8 text-muted-foreground">“{t.noteBody}”</blockquote>
               <p className="mt-4 text-sm font-semibold text-primary">{lesson.subtitle[lang]}</p>
               <div className="mt-6 flex items-center gap-2 text-xs text-primary"><Sparkles size={15} />{t.footer}<span className="text-secondary">♥</span></div>

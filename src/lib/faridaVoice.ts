@@ -38,21 +38,22 @@ import familyHungry from "@/assets/farida_familyHungry.mp3.asset.json";
 import familyIceCream from "@/assets/farida_familyIceCream.mp3.asset.json";
 import familyChocolate from "@/assets/farida_familyChocolate.mp3.asset.json";
 import familyComplete from "@/assets/farida_familyComplete.mp3.asset.json";
+import { assetUrl } from "@/lib/assetUrl";
 
 // Real recordings of Farida's voice, one complete clip per lesson moment.
 export const faridaClips = {
-  welcome: welcome.url, correct: correct.url, wrong: wrong.url, oneCoffee: oneCoffee.url,
-  schoolIntro: schoolIntro.url, goodMorning: goodMorning.url, myName: myName.url, niceToMeet: niceToMeet.url,
-  busIntro: busIntro.url, sitHere: sitHere.url, busThanks: busThanks.url, seeYou: seeYou.url,
-  greatJob: greatJob.url, tryAgain: tryAgain.url, perfect: perfect.url,
-  schoolHowAreYou: schoolHowAreYou.url, schoolFine: schoolFine.url, schoolQuestion: schoolQuestion.url, schoolComplete: schoolComplete.url,
-  busWhereLive: busWhereLive.url, busDriverThanks: busDriverThanks.url, busQuestion: busQuestion.url, busComplete: busComplete.url,
-  classIntro: classIntro.url, classOpenBook: classOpenBook.url, classPencil: classPencil.url,
-  classCloseBook: classCloseBook.url, classQuestion: classQuestion.url, classComplete: classComplete.url,
-  recessIntro: recessIntro.url, recessLetsPlay: recessLetsPlay.url, recessApple: recessApple.url,
-  recessFun: recessFun.url, recessQuestion: recessQuestion.url, recessComplete: recessComplete.url,
-  familyIntro: familyIntro.url, familyHungry: familyHungry.url, familyIceCream: familyIceCream.url,
-  familyChocolate: familyChocolate.url, familyComplete: familyComplete.url,
+  welcome: assetUrl(welcome.url), correct: assetUrl(correct.url), wrong: assetUrl(wrong.url), oneCoffee: assetUrl(oneCoffee.url),
+  schoolIntro: assetUrl(schoolIntro.url), goodMorning: assetUrl(goodMorning.url), myName: assetUrl(myName.url), niceToMeet: assetUrl(niceToMeet.url),
+  busIntro: assetUrl(busIntro.url), sitHere: assetUrl(sitHere.url), busThanks: assetUrl(busThanks.url), seeYou: assetUrl(seeYou.url),
+  greatJob: assetUrl(greatJob.url), tryAgain: assetUrl(tryAgain.url), perfect: assetUrl(perfect.url),
+  schoolHowAreYou: assetUrl(schoolHowAreYou.url), schoolFine: assetUrl(schoolFine.url), schoolQuestion: assetUrl(schoolQuestion.url), schoolComplete: assetUrl(schoolComplete.url),
+  busWhereLive: assetUrl(busWhereLive.url), busDriverThanks: assetUrl(busDriverThanks.url), busQuestion: assetUrl(busQuestion.url), busComplete: assetUrl(busComplete.url),
+  classIntro: assetUrl(classIntro.url), classOpenBook: assetUrl(classOpenBook.url), classPencil: assetUrl(classPencil.url),
+  classCloseBook: assetUrl(classCloseBook.url), classQuestion: assetUrl(classQuestion.url), classComplete: assetUrl(classComplete.url),
+  recessIntro: assetUrl(recessIntro.url), recessLetsPlay: assetUrl(recessLetsPlay.url), recessApple: assetUrl(recessApple.url),
+  recessFun: assetUrl(recessFun.url), recessQuestion: assetUrl(recessQuestion.url), recessComplete: assetUrl(recessComplete.url),
+  familyIntro: assetUrl(familyIntro.url), familyHungry: assetUrl(familyHungry.url), familyIceCream: assetUrl(familyIceCream.url),
+  familyChocolate: assetUrl(familyChocolate.url), familyComplete: assetUrl(familyComplete.url),
 } as const;
 export type FaridaClip = keyof typeof faridaClips;
 
