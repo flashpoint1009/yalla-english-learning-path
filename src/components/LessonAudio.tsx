@@ -38,7 +38,7 @@ export default function LessonAudio({ arabic }: { arabic: boolean }) {
   const play = () => {
     if (!supported || !selected) return;
     stop();
-    const utterance = new SpeechSynthesisUtterance("One coffee, please");
+    const utterance = new SpeechSynthesisUtterance("Good morning");
     utterance.voice = selected;
     utterance.lang = accent;
     utterance.rate = 0.8;

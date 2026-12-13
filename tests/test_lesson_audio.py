@@ -33,7 +33,7 @@ class LessonAudioTests(unittest.TestCase):
         self.page.goto('http://localhost:8080/',wait_until='networkidle')
         self.choose('الصوت','British Oliver')
         self.page.get_by_role('button',name='اسمع الجملة',exact=True).click()
-        self.assertEqual(self.page.evaluate('audioCalls.at(-1)'),{'lang':'en-GB','voice':'gb2','text':'One coffee, please','pitch':1.25})
+        self.assertEqual(self.page.evaluate('audioCalls.at(-1)'),{'lang':'en-GB','voice':'gb2','text':'Good morning','pitch':1.25})
         self.choose('اللكنة','أمريكية')
         self.page.get_by_role('button',name='اسمع الجملة',exact=True).click()
         self.assertEqual(self.page.evaluate('audioCalls.at(-1).voice'),'us1')

@@ -16,26 +16,26 @@ class FaridaCelebrationTests(unittest.TestCase):
         self.playwright.stop()
 
     def test_correct_answer_celebrates_and_retry_clears(self):
-        self.page.get_by_role('button', name='A One coffee, please').click()
+        self.page.get_by_role('button', name='A Good morning').click()
         self.page.get_by_role('button', name='اتأكد من إجابتي').click()
         celebration = self.page.get_by_test_id('farida-celebration')
         celebration.wait_for(state='visible')
         self.page.get_by_role('button', name='نجرب تاني').click()
         self.assertEqual(celebration.count(), 0)
-        self.page.get_by_role('button', name='A One coffee, please').click()
+        self.page.get_by_role('button', name='A Good morning').click()
         self.page.get_by_role('button', name='اتأكد من إجابتي').click()
         celebration.wait_for(state='visible')
         self.page.get_by_role('button', name='اقفل الاحتفال').click()
         self.assertEqual(celebration.count(), 0)
 
     def test_wrong_answer_does_not_celebrate(self):
-        self.page.get_by_role('button', name='C Good morning').click()
+        self.page.get_by_role('button', name='B Good night').click()
         self.page.get_by_role('button', name='اتأكد من إجابتي').click()
         self.assertIn('ولا يهمك', self.page.get_by_role('status').filter(has_text='ولا يهمك').inner_text())
         self.assertEqual(self.page.get_by_test_id('farida-celebration').count(), 0)
 
     def test_celebration_automatically_disappears(self):
-        self.page.get_by_role('button', name='A One coffee, please').click()
+        self.page.get_by_role('button', name='A Good morning').click()
         self.page.get_by_role('button', name='اتأكد من إجابتي').click()
         celebration = self.page.get_by_test_id('farida-celebration')
         celebration.wait_for(state='visible')
