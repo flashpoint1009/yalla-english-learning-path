@@ -1,10 +1,11 @@
 import { useCallback, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Coffee, Globe, Headphones, LockKeyhole, MessageCircle, Sparkles, Volume2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Coffee, Globe, Headphones, LockKeyhole, MessageCircle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import farida from "@/assets/farida-welcome.png.asset.json";
 
 import FaridaCelebration from "@/components/FaridaCelebration";
+import LessonAudio from "@/components/LessonAudio";
 
 type Lang = "ar" | "en";
 const copy = {
@@ -27,14 +28,6 @@ export default function Index() {
   const Arrow = ar ? ArrowLeft : ArrowRight;
   const Chevron = ar ? ChevronLeft : ChevronRight;
   const goLesson = () => document.getElementById("scene")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  const speak = () => {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance("One coffee, please");
-    utterance.lang = "en-GB";
-    utterance.rate = 0.8;
-    window.speechSynthesis.speak(utterance);
-  };
 
   return (
     <div dir={ar ? "rtl" : "ltr"} className={cn("min-h-screen", !ar && "font-latin")}>
@@ -97,7 +90,8 @@ export default function Index() {
             <div className="flex items-center justify-between gap-3 border-b border-secondary/15 bg-peach px-5 py-4"><h2 className="flex items-center gap-2 font-semibold"><Coffee size={19} className="text-secondary" />{t.scene}</h2><span className="text-xs text-muted-foreground">{t.sample}</span></div>
             <div className="px-5 py-6 sm:px-7">
               <p className="text-xs text-primary">{t.lesson}</p><h3 className="mt-2 text-lg font-semibold">{t.question}</h3>
-              <div className="my-5 flex items-center justify-between gap-3 rounded-md bg-accent/20 p-4"><p dir="rtl" className="font-body text-lg font-semibold">«{t.phrase}»</p><Button variant="ghost" size="icon" aria-label={t.listen} title={t.listen} onClick={speak} className="shrink-0 text-primary"><Volume2 size={20} /></Button></div>
+              <div className="my-5 rounded-md bg-accent/20 p-4"><p dir="rtl" className="font-body text-lg font-semibold">«{t.phrase}»</p></div>
+              <LessonAudio arabic={ar} />
               <div className="grid gap-2.5 sm:grid-cols-2" dir="ltr">
                 {choices.map((choice, i) => <Button key={choice} variant="outline" disabled={checked} onClick={() => setPick(i)} aria-pressed={pick === i} className={cn("h-12 justify-start whitespace-normal border-border bg-card px-3 text-start font-latin text-sm disabled:opacity-100", pick === i && "border-primary bg-primary/5 text-primary ring-1 ring-primary", checked && i === 0 && "border-success bg-success-soft text-success", checked && pick === i && i !== 0 && "border-destructive text-destructive")}><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-current/20 text-xs">{checked && i === 0 ? <Check size={14} /> : String.fromCharCode(65 + i)}</span>{choice}</Button>)}
               </div>

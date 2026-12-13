@@ -4,3 +4,4 @@
 - [x] Verify mobile/desktop, language switch and sample lesson.
 - [x] Enlarge Farida and enrich lesson section colors.
 - [x] Add side-screen celebration for correct answers and verify correct/wrong/retry flows.
+- [x] Add device voice and accent selection, verify playback selection and unavailable voice states.

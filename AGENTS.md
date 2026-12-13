@@ -3,3 +3,4 @@
 - Keep the concept's bilingual content and sample exercise client-side; do not imply that account persistence or AI tutoring is connected.
 - Import generated character media through asset JSON pointers so app imagery remains CDN-backed.
 - Keep answer celebrations in a separate dismissible, timed overlay that does not block lesson controls and respects reduced motion.
+- Use installed speech-synthesis voices for lesson audio; enable only accents with matching voices and never silently substitute another accent.

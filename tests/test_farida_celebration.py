@@ -31,7 +31,7 @@ class FaridaCelebrationTests(unittest.TestCase):
     def test_wrong_answer_does_not_celebrate(self):
         self.page.get_by_role('button', name='C Good morning').click()
         self.page.get_by_role('button', name='اتأكد من إجابتي').click()
-        self.assertIn('ولا يهمك', self.page.get_by_role('status').inner_text())
+        self.assertIn('ولا يهمك', self.page.get_by_role('status').filter(has_text='ولا يهمك').inner_text())
         self.assertEqual(self.page.get_by_test_id('farida-celebration').count(), 0)
 
     def test_celebration_automatically_disappears(self):
