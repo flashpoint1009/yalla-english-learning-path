@@ -9,3 +9,6 @@
 - Keep authoring drafts and published lesson snapshots separate in the shared IndexedDB studio store; explicit publication prevents unfinished edits appearing to learners.
 - Studio persistence and uploaded audio stay on the current browser, with portable validated JSON backups; do not imply shared accounts or cloud synchronization.
 - Route authored audio through the shared event scheduler so manual playback, delays and navigation cancellation use one policy.
+
+- Keep social preview fallbacks and structured site data in the static HTML head; route canonical and indexing directives use Helmet so authoring and draft previews are excluded from search.
+- Include only public learner routes in the sitemap; no-index tags are discovery hints, never access controls.

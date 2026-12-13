@@ -7,15 +7,18 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Builder from "./pages/Builder";
 import { StudioProvider } from "@/lib/studioStore";
+import { HelmetProvider } from "react-helmet-async";
+import PageMetadata from "@/components/PageMetadata";
 
 const queryClient = new QueryClient();
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
+  <HelmetProvider><QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
       <StudioProvider><BrowserRouter>
+        <PageMetadata />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/builder" element={<Builder />} />
@@ -24,7 +27,7 @@ const App = () => (
         </Routes>
       </BrowserRouter></StudioProvider>
     </TooltipProvider>
-  </QueryClientProvider>
+  </QueryClientProvider></HelmetProvider>
 );
 
 export default App;

@@ -13,5 +13,5 @@
 - [x] Verify every lesson, answer flow, audio clip, responsive layout, and existing tests.
 - [x] Build local lesson studio with draft editing, audio uploads, triggers, preview and export/import.
 - [x] Connect saved lessons to student view and verify authoring-to-playback flow.
-- [ ] Create Farida social share image and wire share metadata.
-- [ ] Improve public SEO metadata, sitemap and authoring-page indexing rules; verify outputs.
+- [x] Create Farida social share image and wire share metadata.
+- [x] Improve public SEO metadata, sitemap and authoring-page indexing rules; verify outputs.
