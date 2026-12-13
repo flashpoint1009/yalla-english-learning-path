@@ -32,7 +32,7 @@ export const studioSchema = z.object({ version: z.literal(1), lessons: z.array(l
     if (lesson.question.answer >= lesson.question.choices.length) ctx.addIssue({ code: "custom", message: "الإجابة خارج الاختيارات", path: ["lessons", i] });
     Object.values(lesson.audio).forEach(rule => {
       if (rule.source === "recording" && !(rule.clip in faridaClips)) ctx.addIssue({ code: "custom", message: "مقطع غير موجود" });
-      if (rule.source === "upload" && !/^data:audio\/[a-zA-Z0-9.+-]+;base64,[a-zA-Z0-9+/=]+$/.test(rule.url)) ctx.addIssue({ code: "custom", message: "ملف صوت غير صالح" });
+      if (rule.source === "upload" && rule.url && !/^data:audio\/[a-zA-Z0-9.+-]+;base64,[a-zA-Z0-9+/=]+$/.test(rule.url)) ctx.addIssue({ code: "custom", message: "ملف صوت غير صالح" });
     });
   });
 });
@@ -47,6 +47,8 @@ export function validateLesson(lesson: StudioLesson) {
   if (lesson.moments.some(m => !m.phrase.trim() || !m.arabic.trim() || !m.english.trim())) return "كمّل الجملة والشرح باللغتين في كل موقف";
   if (!lesson.question.arabic.trim() || !lesson.question.english.trim() || lesson.question.choices.some(c => !c.trim())) return "كمّل السؤال والاختيارات";
   if (!lesson.question.explanation.ar.trim() || !lesson.question.explanation.en.trim()) return "كمّل شرح الإجابة باللغتين";
+  if (Object.values(lesson.audio).some(rule => rule.source === "upload" && !rule.url)) return "ارفع التسجيل لكل صوت مرفوع قبل إظهار الدرس";
+  if (Object.values(lesson.audio).some(rule => rule.source === "device" && !rule.voice)) return "اختار صوت الجهاز قبل إظهار الدرس";
   const result = studioSchema.safeParse({ version: 1, lessons: [lesson] });
   return result.success ? null : result.error.issues[0]?.message ?? "راجع بيانات الدرس";
 }
@@ -59,7 +61,7 @@ export function stopStudioAudio() {
 export function playRule(rule: AudioRule, text: string, manual = false, onError?: () => void, onEnded?: () => void) {
   stopStudioAudio();
   if (rule.source === "none" || (!manual && !rule.automatic)) return;
-  timer = setTimeout(() => {
+  const start = () => {
     if (rule.source === "device") {
       const voice = window.speechSynthesis?.getVoices().find(v => v.voiceURI === rule.voice);
       if (!voice) { onError?.(); return; }
@@ -69,7 +71,9 @@ export function playRule(rule: AudioRule, text: string, manual = false, onError?
     const url = rule.source === "upload" ? rule.url : faridaClips[rule.clip as FaridaClip];
     if (!url) { onError?.(); return; }
     playing = new Audio(url); playing.onended = () => onEnded?.(); playing.play().catch(() => onError?.());
-  }, manual ? 0 : rule.delay * 1000);
+  };
+  if (manual || rule.delay === 0) start();
+  else timer = setTimeout(start, rule.delay * 1000);
 }
 export function eventRule(lesson: StudioLesson, event: string, fallback: FaridaClip, automatic = true) {
   return lesson.audio[event] ?? defaultRule(fallback, automatic);

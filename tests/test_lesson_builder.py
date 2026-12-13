@@ -73,3 +73,13 @@ class LessonBuilderTests(unittest.TestCase):
         self.page.get_by_role('button', name='تأخير الموقف 1', exact=True).click()
         self.assertEqual(self.page.get_by_label('الجملة الإنجليزية · 2', exact=True).input_value(), 'Good morning!')
         self.assertEqual(self.page.get_by_label('عند دخول الموقف 2 · المقطع', exact=True).input_value(), 'perfect')
+
+    def test_unfinished_audio_upload_survives_draft_reload(self):
+        label = 'عند بداية الدرس · المصدر'
+        self.page.get_by_label(label, exact=True).select_option('upload')
+        self.page.get_by_role('button', name='حفظ المسودة', exact=True).click()
+        self.page.get_by_text('اتحفظت المسودة على جهازك', exact=True).wait_for()
+        self.page.reload(wait_until='networkidle')
+        self.assertEqual(self.page.get_by_label(label, exact=True).input_value(), 'upload')
+        self.page.get_by_role('button', name='إظهار للطالب', exact=True).click()
+        self.page.get_by_text('ارفع التسجيل لكل صوت مرفوع قبل إظهار الدرس', exact=True).wait_for()

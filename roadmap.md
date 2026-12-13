@@ -11,5 +11,5 @@
 - [x] Transcribe Track 69/71 with word timings and cut complete clips for five lessons.
 - [x] Build five selectable lesson scenes with their own questions and Farida audio.
 - [x] Verify every lesson, answer flow, audio clip, responsive layout, and existing tests.
-- [ ] Build local lesson studio with draft editing, audio uploads, triggers, preview and export/import.
-- [ ] Connect saved lessons to student view and verify authoring-to-playback flow.
+- [x] Build local lesson studio with draft editing, audio uploads, triggers, preview and export/import.
+- [x] Connect saved lessons to student view and verify authoring-to-playback flow.
