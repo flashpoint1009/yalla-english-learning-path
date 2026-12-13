@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Coffee, Globe, Headphones, LockKeyhole, MessageCircle, Sparkles, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import farida from "@/assets/farida-welcome.png.asset.json";
+
+import FaridaCelebration from "@/components/FaridaCelebration";
 
 type Lang = "ar" | "en";
 const copy = {
@@ -11,11 +13,15 @@ const copy = {
 };
 const choices = ["One coffee, please", "Where is the station?", "Good morning", "I am hungry"];
 const sceneIcons = [MessageCircle, Coffee, Headphones, BookOpen];
+const tileThemes = ["border-primary/25 bg-primary/10 text-primary hover:bg-primary/15", "border-secondary/25 bg-peach text-peach-foreground hover:bg-secondary/15", "border-sky-foreground/20 bg-sky text-sky-foreground", "border-lilac-foreground/20 bg-lilac text-lilac-foreground"];
+const iconThemes = ["bg-primary text-primary-foreground", "bg-secondary text-secondary-foreground", "bg-sky-foreground text-primary-foreground", "bg-lilac-foreground text-primary-foreground"];
 
 export default function Index() {
   const [lang, setLang] = useState<Lang>("ar");
   const [pick, setPick] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
+  const [celebrating, setCelebrating] = useState(false);
+  const closeCelebration = useCallback(() => setCelebrating(false), []);
   const t = copy[lang];
   const ar = lang === "ar";
   const Arrow = ar ? ArrowLeft : ArrowRight;
@@ -49,21 +55,21 @@ export default function Index() {
 
       <main>
         <section className="farida-hero relative overflow-hidden">
-          <div className="relative mx-auto grid max-w-6xl items-center px-6 pt-7 sm:grid-cols-[1.2fr_1fr] sm:px-8 sm:py-9">
+          <div className="relative mx-auto grid max-w-6xl items-center px-6 pt-5 sm:grid-cols-[1.2fr_1fr] sm:px-8 sm:py-4">
             <div className="relative z-10 max-w-xl pb-2 sm:py-4">
               <p className="mb-3 flex items-center gap-2 text-xs text-hero-foreground/80"><Sparkles size={15} className="text-accent" />{t.hello}</p>
-              <h1 className={cn("mb-0 text-6xl leading-none text-hero-foreground md:text-7xl", ar ? "brand" : "font-bold")}>{t.title}<span className="text-accent">.</span></h1>
-              <h2 className="mt-3 text-2xl font-semibold leading-relaxed md:text-3xl">{t.headline}</h2>
-              <p className="mt-3 max-w-md text-sm leading-7 text-hero-foreground/80 md:text-base">{t.intro}</p>
-              <div className="mt-5 flex flex-wrap items-center gap-4">
+              <h1 className={cn("mb-0 text-5xl sm:text-6xl leading-none text-hero-foreground md:text-7xl", ar ? "brand" : "font-bold")}>{t.title}<span className="text-accent">.</span></h1>
+              <h2 className="mt-2 text-xl font-semibold leading-relaxed sm:text-2xl md:text-3xl">{t.headline}</h2>
+              <p className="mt-2 max-w-md text-xs leading-6 sm:text-sm sm:leading-7 text-hero-foreground/80 md:text-base">{t.intro}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-3">
                 <Button variant="secondary" size="lg" onClick={goLesson} className="h-12 px-6 font-semibold">{t.start}<Arrow size={18} /></Button>
                 <span className="flex items-center gap-1.5 text-xs text-hero-foreground/75"><Clock3 size={14} />{t.small}</span>
               </div>
             </div>
-            <div className="relative mx-auto h-[225px] w-full max-w-[380px] sm:h-[360px] md:h-[385px]">
+            <div className="relative mx-auto h-[310px] w-full max-w-[460px] sm:h-[440px] md:h-[480px]">
               <img src={farida.url} alt={ar ? "فريدة، بنوتة مصرية كرتونية بتلوح بإيدها" : "Farida, a cheerful Egyptian cartoon girl waving"} className="farida-character absolute inset-x-0 bottom-0 mx-auto h-full w-full object-contain" />
-              <div className="absolute end-0 top-8 rotate-3 rounded-lg bg-card px-3 py-2 text-xs font-semibold text-primary shadow-sm sm:top-14">{t.speech}<span className="ms-1">✌️</span></div>
-              <div dir="ltr" className="absolute start-0 bottom-10 -rotate-6 rounded-lg border border-hero-foreground/25 bg-hero px-3 py-2 font-latin text-sm text-accent sm:bottom-20">Hello, world! ✨</div>
+              <div className="absolute end-0 top-12 rotate-3 rounded-lg bg-card px-3 py-2 text-xs font-semibold text-primary shadow-sm sm:top-14">{t.speech}<span className="ms-1">✌️</span></div>
+              <div dir="ltr" className="absolute start-0 bottom-12 -rotate-6 rounded-lg border border-hero-foreground/25 bg-hero px-3 py-2 font-latin text-sm text-accent sm:bottom-20">Hello, world! ✨</div>
             </div>
           </div>
         </section>
@@ -75,36 +81,39 @@ export default function Index() {
           })}
         </div>
 
+        <div className="bg-primary/5">
         <section id="journey" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-7 md:px-8 md:py-9">
           <div className="mb-5 flex items-end justify-between gap-3"><div><p className="mb-2 text-xs font-semibold text-primary">{t.journeySub} · A1</p><h2 className="text-xl font-semibold sm:text-2xl">{t.journey}</h2></div><span className="hidden text-xs text-muted-foreground sm:block">{t.unit}</span></div>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {t.scenes.map((name, i) => {
               const Icon = sceneIcons[i];
-              return <Button key={name} variant="outline" disabled={i > 1} onClick={goLesson} className={cn("lesson-card h-auto min-h-[112px] justify-start gap-3 whitespace-normal border-border bg-card px-3 py-4 text-start hover:bg-primary/5 disabled:opacity-65 sm:px-4", i === 0 && "border-primary/40 bg-primary/5")}><span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", i === 0 ? "bg-primary text-primary-foreground" : i === 1 ? "bg-secondary/10 text-secondary" : "bg-muted text-muted-foreground")}><Icon size={20} /></span><span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{name}</span><span className="mt-2 block text-[11px] text-muted-foreground">{t.statuses[i]}</span></span>{i > 1 ? <LockKeyhole size={13} /> : <Chevron size={15} className="hidden sm:block" />}</Button>;
+              return <Button key={name} variant="outline" disabled={i > 1} onClick={goLesson} className={cn("journey-tile h-auto min-h-[144px] flex-col items-start justify-between gap-3 whitespace-normal px-4 py-4 text-start disabled:opacity-100 sm:px-5", tileThemes[i])}><span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", iconThemes[i])}><Icon size={20} /></span><span className="min-w-0"><span className="block text-base font-semibold">{name}</span><span className="mt-1 block text-xs font-normal opacity-80">{t.statuses[i]}</span></span>{i > 1 ? <LockKeyhole size={14} className="absolute end-4 top-4 opacity-65" /> : <Chevron size={17} className="absolute end-4 top-5" />}</Button>;
             })}
           </div>
         </section>
 
         <section id="scene" className="mx-auto grid max-w-6xl scroll-mt-6 gap-6 px-5 pb-12 md:grid-cols-[1.6fr_1fr] md:px-8">
           <div className="lesson-card overflow-hidden rounded-lg border bg-card">
-            <div className="flex items-center justify-between gap-3 border-b px-5 py-4"><h2 className="flex items-center gap-2 font-semibold"><Coffee size={19} className="text-secondary" />{t.scene}</h2><span className="text-xs text-muted-foreground">{t.sample}</span></div>
+            <div className="flex items-center justify-between gap-3 border-b border-secondary/15 bg-peach px-5 py-4"><h2 className="flex items-center gap-2 font-semibold"><Coffee size={19} className="text-secondary" />{t.scene}</h2><span className="text-xs text-muted-foreground">{t.sample}</span></div>
             <div className="px-5 py-6 sm:px-7">
               <p className="text-xs text-primary">{t.lesson}</p><h3 className="mt-2 text-lg font-semibold">{t.question}</h3>
-              <div className="my-5 flex items-center justify-between gap-3 rounded-md bg-muted/70 p-4"><p dir="rtl" className="font-body text-lg font-semibold">«{t.phrase}»</p><Button variant="ghost" size="icon" aria-label={t.listen} title={t.listen} onClick={speak} className="shrink-0 text-primary"><Volume2 size={20} /></Button></div>
+              <div className="my-5 flex items-center justify-between gap-3 rounded-md bg-accent/20 p-4"><p dir="rtl" className="font-body text-lg font-semibold">«{t.phrase}»</p><Button variant="ghost" size="icon" aria-label={t.listen} title={t.listen} onClick={speak} className="shrink-0 text-primary"><Volume2 size={20} /></Button></div>
               <div className="grid gap-2.5 sm:grid-cols-2" dir="ltr">
                 {choices.map((choice, i) => <Button key={choice} variant="outline" disabled={checked} onClick={() => setPick(i)} aria-pressed={pick === i} className={cn("h-12 justify-start whitespace-normal border-border bg-card px-3 text-start font-latin text-sm disabled:opacity-100", pick === i && "border-primary bg-primary/5 text-primary ring-1 ring-primary", checked && i === 0 && "border-success bg-success-soft text-success", checked && pick === i && i !== 0 && "border-destructive text-destructive")}><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-current/20 text-xs">{checked && i === 0 ? <Check size={14} /> : String.fromCharCode(65 + i)}</span>{choice}</Button>)}
               </div>
               {checked && <div role="status" className={cn("mt-5 rounded-md p-4 text-sm", pick === 0 ? "bg-success-soft text-success" : "bg-secondary/10 text-foreground")}><p className="flex items-center gap-2 font-semibold"><CheckCircle2 size={18} />{pick === 0 ? t.right : t.wrong}</p>{pick !== 0 && <p dir="ltr" className="mt-2 font-latin">One coffee, please</p>}<p className="mt-2 leading-6">{t.explanation}</p></div>}
-              <div className="mt-5 flex justify-end"><Button disabled={pick === null} onClick={() => { if (checked) { setChecked(false); setPick(null); } else setChecked(true); }} className="h-11 px-6">{checked ? t.again : t.check}{checked ? <Arrow size={16} /> : <Check size={16} />}</Button></div>
+              <div className="mt-5 flex justify-end"><Button disabled={pick === null} onClick={() => { if (checked) { setChecked(false); setPick(null); setCelebrating(false); } else { setChecked(true); setCelebrating(pick === 0); } }} className="h-11 px-6">{checked ? t.again : t.check}{checked ? <Arrow size={16} /> : <Check size={16} />}</Button></div>
             </div>
           </div>
-          <aside className="flex flex-col justify-center py-2 md:px-5">
-            <div className="flex items-center gap-3"><div className="relative h-16 w-16 overflow-hidden rounded-full bg-primary/10"><img src={farida.url} alt="" className="absolute -top-1 left-1/2 w-[95px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-muted-foreground">{t.note}</p><h2 className="mt-1 text-xl font-semibold">{t.bottom}</h2></div></div>
+          <aside className="flex flex-col justify-center border-t-2 border-accent py-6 md:px-5">
+            <div className="flex items-center gap-3"><div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-accent/35"><img src={farida.url} alt="" className="absolute -top-1 left-1/2 w-[140px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-muted-foreground">{t.note}</p><h2 className="mt-1 text-xl font-semibold">{t.bottom}</h2></div></div>
             <blockquote className="mt-5 border-s-2 border-secondary ps-4 text-base leading-8 text-muted-foreground">“{t.noteBody}”</blockquote>
             <div className="mt-6 flex items-center gap-2 text-xs text-primary"><Sparkles size={15} />{t.footer}<span className="text-secondary">♥</span></div>
           </aside>
         </section>
+        </div>
       </main>
+      <FaridaCelebration visible={celebrating} arabic={ar} onClose={closeCelebration} />
       <footer className="border-t px-5 py-5 text-center text-xs text-muted-foreground">{t.brand} · {t.tag}</footer>
     </div>
   );

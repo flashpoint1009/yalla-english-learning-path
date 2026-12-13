@@ -2,3 +2,4 @@
 - Use semantic HSL tokens in global CSS and the existing shadcn Button for controls to keep the visual system consistent.
 - Keep the concept's bilingual content and sample exercise client-side; do not imply that account persistence or AI tutoring is connected.
 - Import generated character media through asset JSON pointers so app imagery remains CDN-backed.
+- Keep answer celebrations in a separate dismissible, timed overlay that does not block lesson controls and respects reduced motion.

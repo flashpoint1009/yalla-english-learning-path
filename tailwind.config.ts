@@ -19,6 +19,8 @@ export default {
         hero: { DEFAULT: "hsl(var(--hero))", foreground: "hsl(var(--hero-foreground))" },
         success: { DEFAULT: "hsl(var(--success))", soft: "hsl(var(--success-soft))" },
         lilac: { DEFAULT: "hsl(var(--lilac))", foreground: "hsl(var(--lilac-foreground))" },
+        peach: { DEFAULT: "hsl(var(--peach))", foreground: "hsl(var(--peach-foreground))" },
+        sky: { DEFAULT: "hsl(var(--sky))", foreground: "hsl(var(--sky-foreground))" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

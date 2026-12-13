@@ -24,6 +24,10 @@
     --success-soft: 155 48% 94%;
     --lilac: 267 48% 94%;
     --lilac-foreground: 267 35% 45%;
+    --peach: 25 100% 94%;
+    --peach-foreground: 20 76% 34%;
+    --sky: 200 80% 93%;
+    --sky-foreground: 200 70% 32%;
     --shadow-soft: 0 8px 28px hsl(190 38% 16% / .06);
     --destructive: 0 75% 50%;
     --destructive-foreground: 0 0% 100%;
@@ -44,6 +48,35 @@
   .farida-character { filter: drop-shadow(0 12px 12px hsl(var(--foreground) / .12)); animation: arrive .7s ease-out both; }
   .lesson-card { box-shadow: var(--shadow-soft); }
   .brand { font-family: 'Lalezar', sans-serif; }
+  .journey-tile { position: relative; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
+  .journey-tile:hover:not(:disabled) { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+  .celebration { position: fixed; right: 0; bottom: 80px; width: 235px; height: 300px; z-index: 50; pointer-events: none; animation: celebrate-enter .5s cubic-bezier(.2,.9,.3,1.15) both; }
+  .celebration-portrait { position: absolute; right: -10px; bottom: 0; width: 180px; height: 230px; overflow: hidden; }
+  .celebration-portrait img { width: 230px; max-width: none; position: absolute; top: 0; left: -25px; filter: drop-shadow(0 5px 5px hsl(var(--foreground) / .12)); animation: celebrate-bounce .9s ease-in-out .5s 3; }
+  .celebration-bubble { position: absolute; top: 0; right: 15px; width: 205px; padding: 15px 24px 15px 15px; border: 2px solid hsl(var(--success)); border-radius: 8px; background: hsl(var(--card)); color: hsl(var(--success)); box-shadow: var(--shadow-soft); text-align: center; }
+  .celebration-confetti { position: absolute; inset: 0; overflow: hidden; }
+  .celebration-confetti span { position: absolute; top: -15px; width: 7px; height: 12px; background: hsl(var(--secondary)); animation: confetti-fall 2.4s ease-in infinite; }
+  .celebration-confetti span:nth-child(3n) { background: hsl(var(--accent)); }
+  .celebration-confetti span:nth-child(3n + 1) { background: hsl(var(--primary)); }
+  .celebration-confetti span:nth-child(4n) { border-radius: 50%; }
+  @media (min-width: 640px) {
+    .celebration { width: 310px; height: 380px; bottom: 28px; }
+    .celebration-portrait { width: 255px; height: 290px; }
+    .celebration-portrait img { width: 310px; }
+    .celebration-bubble { width: 255px; right: 25px; top: 10px; }
+  }
+}
+@keyframes celebrate-enter {
+  from { transform: translateX(110%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes celebrate-bounce {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-9px) rotate(-3deg); }
+}
+@keyframes confetti-fall {
+  from { transform: translateY(-20px) rotate(0); opacity: 1; }
+  to { transform: translateY(330px) rotate(300deg); opacity: 0; }
 }
 @keyframes arrive {
   from { opacity: 0; transform: translateY(12px); }
@@ -51,5 +84,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .farida-character { animation: none; }
+  .farida-character, .celebration, .celebration-portrait img { animation: none; }
+  .celebration-confetti { display: none; }
+  .journey-tile:hover:not(:disabled) { transform: none; }
 }
