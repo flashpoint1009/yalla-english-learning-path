@@ -1,34 +1,66 @@
 import { useCallback, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Coffee, Globe, Headphones, LockKeyhole, MessageCircle, Sparkles, Volume2, Bus, Heart } from "lucide-react";
+import { Apple, ArrowLeft, ArrowRight, BookOpen, Bus, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Globe, IceCreamCone, MessageCircle, Pencil, Sparkles, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import farida from "@/assets/farida-welcome.png.asset.json";
-
 import FaridaCelebration from "@/components/FaridaCelebration";
 import { playFarida } from "@/lib/faridaVoice";
 import LessonAudio from "@/components/LessonAudio";
+import { lessons } from "@/lib/lessons";
 
 type Lang = "ar" | "en";
 const copy = {
-  ar: { brand: "فريدة", tag: "إنجليزي بروح مصرية", learn: "رحلتي", practice: "تدريب", hello: "أهلاً بيك في عالم فريدة", title: "فريدة", headline: "الإنجليزي أحلى لما نتعلمه سوا!", intro: "هاي! أنا فريدة. هنحكي، ونجرب، ونغلط عادي… لحد ما تتكلم إنجليزي بثقة.", start: "يلا نبدأ سوا", small: "٥ دقايق ليك، تفرق في يومك", speech: "جاهز؟ أنا معاك!", journey: "كل خطوة، حكاية جديدة", journeySub: "الوحدة الأولى", unit: "إنجليزي من يومك", scene: "أول يوم في المدرسة", sceneSub: "نسلّم على صحابنا بالإنجليزي!", duration: "٥ دقايق", scenes: ["أول يوم في المدرسة", "في باص المدرسة", "مع بابا وماما", "مواقف الكبار"], statuses: ["ابدأ هنا", "موقف جديد", "قريباً", "قريباً"], lesson: "نجرب سوا؟", sample: "تجربة صغيرة", question: "تقول إزاي بالإنجليزي؟", phrase: "صباح الخير!", check: "اتأكد من إجابتي", right: "عاش! كده سلّمت على صحابك", wrong: "ولا يهمك، نجرب تاني!", explanation: "الصبح لما نشوف صحابنا بنقول Good morning. وبالليل قبل النوم بنقول Good night.", again: "نجرب تاني", listen: "اسمع الجملة", note: "فريدة بتقولك", noteBody: "مش لازم تكون مثالي. كل كلمة بتجربها، بتقرّبك خطوة.", bottom: "خطوة صغيرة النهارده، ثقة أكبر بكرة.", daily: "على مهلك", dailyBody: "٥ دقايق كل يوم", dialect: "بالمصري", dialectBody: "شرح قريب منك", real: "من حياتك", realBody: "مواقف مش حفظ", footer: "بنتعلم سوا، كلمة بكلمة" },
-  en: { brand: "Farida", tag: "English with an Egyptian soul", learn: "My journey", practice: "Practice", hello: "Welcome to Farida’s world", title: "Farida", headline: "English is better together!", intro: "Hi! I’m Farida. We’ll chat, try, and make mistakes… until you speak English with confidence.", start: "Let’s start together", small: "Five minutes for a brighter day", speech: "Ready? I’m with you!", journey: "Every step, a new story", journeySub: "Unit one", unit: "Everyday English", scene: "First day of school", sceneSub: "Greet your friends in English!", duration: "5 minutes", scenes: ["First day of school", "On the school bus", "With mom and dad", "Grown-up scenes"], statuses: ["Start here", "A new scene", "Coming soon", "Coming soon"], lesson: "Shall we try?", sample: "A little practice", question: "How do you say this in English?", phrase: "صباح الخير!", check: "Check my answer", right: "Great! You greeted your friends", wrong: "No worries, let’s try again!", explanation: "Say ‘Good morning’ when you meet friends in the morning, and ‘Good night’ before bed.", again: "Try again", listen: "Listen to the sentence", note: "A word from Farida", noteBody: "You don’t have to be perfect. Every word you try takes you a step closer.", bottom: "A small step today. More confidence tomorrow.", daily: "At your pace", dailyBody: "Five minutes a day", dialect: "In Egyptian", dialectBody: "A familiar explanation", real: "From your life", realBody: "Real scenes, not drills", footer: "Learning together, word by word" },
+  ar: { brand: "فريدة", tag: "إنجليزي بروح مصرية", learn: "رحلتي", practice: "تدريب", hello: "أهلاً بيك في عالم فريدة", title: "فريدة", headline: "الإنجليزي أحلى لما نتعلمه سوا!", intro: "هاي! أنا فريدة. هنحكي، ونجرب، ونغلط عادي… لحد ما تتكلم إنجليزي بثقة.", start: "يلا نبدأ سوا", small: "٥ دقايق ليك، تفرق في يومك", speech: "جاهز؟ أنا معاك!", journey: "كل خطوة، حكاية جديدة", journeySub: "الوحدة الأولى", unit: "٥ مواقف من يوم فريدة", duration: "٥ دقايق", statuses: ["ابدأ هنا", "ركبنا الباص", "الحصة بدأت", "يلا نلعب", "خروجة حلوة"], lesson: "فريدة بتقولك", sample: "درس تفاعلي", introButton: "مقدمة فريدة", listenFarida: "اسمع فريدة", next: "الموقف الجاي", toQuiz: "يلا للسؤال", skip: "سؤال الدرس", questionTitle: "سؤال الدرس", check: "اتأكد من إجابتي", right: "عاش! إجابة صح", wrong: "ولا يهمك، نجرب تاني!", again: "نجرب تاني", nextLesson: "الدرس الجاي", hearAnswer: "اسمع الإجابة بصوت فريدة", moment: "موقف", of: "من", note: "فريدة بتقولك", noteBody: "مش لازم تكون مثالي. كل كلمة بتجربها، بتقرّبك خطوة.", bottom: "خطوة صغيرة النهارده، ثقة أكبر بكرة.", daily: "على مهلك", dailyBody: "٥ دقايق كل يوم", dialect: "بالمصري", dialectBody: "شرح قريب منك", real: "من حياتك", realBody: "مواقف مش حفظ", footer: "بنتعلم سوا، كلمة بكلمة", finished: "خلّصت الدروس الخمسة! برافو عليك" },
+  en: { brand: "Farida", tag: "English with an Egyptian soul", learn: "My journey", practice: "Practice", hello: "Welcome to Farida’s world", title: "Farida", headline: "English is better together!", intro: "Hi! I’m Farida. We’ll chat, try, and make mistakes… until you speak English with confidence.", start: "Let’s start together", small: "Five minutes for a brighter day", speech: "Ready? I’m with you!", journey: "Every step, a new story", journeySub: "Unit one", unit: "Five scenes from Farida’s day", duration: "5 minutes", statuses: ["Start here", "Hop on the bus", "Class begins", "Let’s play", "A family outing"], lesson: "Farida says", sample: "Interactive lesson", introButton: "Farida’s introduction", listenFarida: "Hear Farida", next: "Next moment", toQuiz: "Try the question", skip: "Lesson question", questionTitle: "Lesson question", check: "Check my answer", right: "Great! That’s correct", wrong: "No worries, let’s try again!", again: "Try again", nextLesson: "Next lesson", hearAnswer: "Hear the answer from Farida", moment: "Moment", of: "of", note: "A word from Farida", noteBody: "You don’t have to be perfect. Every word you try takes you a step closer.", bottom: "A small step today. More confidence tomorrow.", daily: "At your pace", dailyBody: "Five minutes a day", dialect: "In Egyptian", dialectBody: "A familiar explanation", real: "From your life", realBody: "Real scenes, not drills", footer: "Learning together, word by word", finished: "You finished all five lessons! Well done" },
 };
-const choices = ["Good morning", "Good night", "See you tomorrow", "Nice to meet you"];
-const sceneIcons = [BookOpen, Bus, Heart, Coffee]
-const sceneClips = ["schoolIntro", "busIntro"] as const;
-const tileThemes = ["border-primary/25 bg-muted text-primary hover:bg-primary/15", "border-secondary/30 bg-peach text-peach-foreground hover:bg-secondary/15", "border-sky-foreground/25 bg-sky text-sky-foreground", "border-lilac-foreground/25 bg-lilac text-lilac-foreground"];
+const sceneIcons = [BookOpen, Bus, Pencil, Apple, IceCreamCone];
+const tileThemes = [
+  "border-primary/25 bg-muted text-primary hover:bg-primary/15",
+  "border-secondary/30 bg-peach text-peach-foreground hover:bg-secondary/15",
+  "border-sky-foreground/25 bg-sky text-sky-foreground hover:bg-sky/70",
+  "border-lilac-foreground/25 bg-lilac text-lilac-foreground hover:bg-lilac/70",
+  "border-accent bg-accent/30 text-foreground hover:bg-accent/45",
+];
 
 export default function Index() {
   const [lang, setLang] = useState<Lang>("ar");
+  const [lessonIndex, setLessonIndex] = useState(0);
+  const [momentIndex, setMomentIndex] = useState(0);
+  const [stage, setStage] = useState<"moments" | "quiz">("moments");
   const [pick, setPick] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const closeCelebration = useCallback(() => setCelebrating(false), []);
   const t = copy[lang];
   const ar = lang === "ar";
+  const lesson = lessons[lessonIndex];
+  const moment = lesson.moments[momentIndex];
   const Arrow = ar ? ArrowLeft : ArrowRight;
   const Chevron = ar ? ChevronLeft : ChevronRight;
   const goLesson = () => document.getElementById("scene")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const resetAnswer = () => { setPick(null); setChecked(false); setCelebrating(false); };
+  const selectLesson = (index: number, scroll = true) => {
+    setLessonIndex(index); setMomentIndex(0); setStage("moments"); resetAnswer();
+    playFarida(lessons[index].introClip);
+    if (scroll) goLesson();
+  };
+  const goQuiz = () => {
+    setStage("quiz"); resetAnswer();
+    if (lesson.question.questionClip) playFarida(lesson.question.questionClip);
+  };
+  const nextMoment = () => {
+    if (momentIndex < lesson.moments.length - 1) {
+      const next = momentIndex + 1;
+      setMomentIndex(next); playFarida(lesson.moments[next].clip);
+    } else goQuiz();
+  };
+  const checkAnswer = () => {
+    if (checked) { resetAnswer(); return; }
+    setChecked(true);
+    const correct = pick === lesson.question.answer;
+    setCelebrating(correct);
+    playFarida(correct ? lesson.completionClip : "tryAgain");
+  };
 
   return (
     <div dir={ar ? "rtl" : "ltr"} className={cn("min-h-screen", !ar && "font-latin")}>
@@ -56,7 +88,7 @@ export default function Index() {
               <h2 className="mt-2 text-xl font-semibold leading-relaxed sm:text-2xl md:text-3xl">{t.headline}</h2>
               <p className="mt-2 max-w-md text-xs leading-6 sm:text-sm sm:leading-7 text-hero-foreground/80 md:text-base">{t.intro}</p>
               <div className="mt-4 flex flex-wrap items-center gap-3">
-                <Button variant="secondary" size="lg" onClick={() => { playFarida("schoolIntro"); goLesson(); }} className="h-12 px-6 font-semibold">{t.start}<Arrow size={18} /></Button>
+                <Button variant="secondary" size="lg" onClick={() => selectLesson(0)} className="h-12 px-6 font-semibold">{t.start}<Arrow size={18} /></Button>
                 <span className="flex items-center gap-1.5 text-xs text-hero-foreground/75"><Clock3 size={14} />{t.small}</span>
               </div>
             </div>
@@ -76,36 +108,57 @@ export default function Index() {
         </div>
 
         <div className="bg-primary/5">
-        <section id="journey" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-7 md:px-8 md:py-9">
-          <div className="mb-5 flex items-end justify-between gap-3"><div><p className="mb-2 text-xs font-semibold text-primary">{t.journeySub} · A1</p><h2 className="text-xl font-semibold sm:text-2xl">{t.journey}</h2></div><span className="hidden text-xs text-muted-foreground sm:block">{t.unit}</span></div>
-          <div className="grid grid-cols-2 gap-x-5 gap-y-8 py-3 md:grid-cols-4 md:gap-x-8">
-            {t.scenes.map((name, i) => {
-              const Icon = sceneIcons[i];
-              return <div key={name} className="flex min-w-0 flex-col items-center text-center"><div className="lesson-balloon mb-7"><Button variant="outline" disabled={i > 1} onClick={() => { if (i < 2) playFarida(sceneClips[i]); goLesson(); }} aria-label={`${name} · ${t.statuses[i]}`} className={cn("balloon-button relative h-full w-full flex-col gap-3 whitespace-normal rounded-full border-2 p-4 disabled:opacity-100", tileThemes[i])}><Icon size={38} strokeWidth={1.6} /><span className="text-base font-semibold">{name}</span><span className="absolute end-3 top-4 flex h-6 w-6 items-center justify-center rounded-full bg-card/80">{i > 1 ? <LockKeyhole size={12} /> : <Chevron size={14} />}</span></Button></div><span className={cn("text-xs font-medium", i > 1 ? "text-muted-foreground" : "text-primary")}>{t.statuses[i]}</span></div>;
-            })}
-          </div>
-        </section>
-
-        <section id="scene" className="mx-auto grid max-w-6xl scroll-mt-6 gap-6 px-5 pb-12 md:grid-cols-[1.6fr_1fr] md:px-8">
-          <div className="lesson-card overflow-hidden rounded-[28px] border-2 border-primary/15 bg-card">
-            <div className="flex items-center justify-between gap-3 bg-muted px-5 py-5 sm:px-7"><div className="flex items-center gap-3"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground"><BookOpen size={25} /></span><div><p className="mb-1 text-xs text-primary">{t.sample}</p><h2 className="text-lg font-semibold">{t.scene}</h2></div></div><Sparkles size={24} className="shrink-0 text-primary" /></div>
-            <div className="px-5 py-6 sm:px-7">
-              <div className="flex items-center gap-3"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-peach"><img src={farida.url} alt="" className="absolute -top-1 left-1/2 w-[85px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-primary">{t.lesson}</p><h3 className="mt-1 text-lg font-semibold">{t.question}</h3></div></div>
-              <div className="question-bubble relative my-5 rounded-[22px] border border-accent/60 bg-accent/20 px-5 py-6 text-center"><p dir="rtl" className="font-body text-lg font-semibold">«{t.phrase}»</p></div>
-              <LessonAudio arabic={ar} />
-              <div className="grid gap-2.5 sm:grid-cols-2" dir="ltr">
-                {choices.map((choice, i) => <Button key={choice} variant="outline" disabled={checked} onClick={() => setPick(i)} aria-pressed={pick === i} className={cn("min-h-14 h-auto justify-start gap-3 whitespace-normal rounded-2xl border-2 border-border bg-background px-3 py-3 text-start font-latin text-sm disabled:opacity-100", pick === i && "border-primary bg-primary/5 text-primary ring-1 ring-primary", checked && i === 0 && "border-success bg-success-soft text-success", checked && pick === i && i !== 0 && "border-destructive text-destructive")}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-current/20 bg-card text-xs">{checked && i === 0 ? <Check size={14} /> : String.fromCharCode(65 + i)}</span>{choice}</Button>)}
-              </div>
-              {checked && <div role="status" className={cn("mt-5 rounded-md p-4 text-sm", pick === 0 ? "bg-success-soft text-success" : "bg-secondary/10 text-foreground")}><p className="flex items-center gap-2 font-semibold"><CheckCircle2 size={18} />{pick === 0 ? t.right : t.wrong}</p>{pick !== 0 && <p dir="ltr" className="mt-2 font-latin">Good morning</p>}<p className="mt-2 leading-6">{t.explanation}</p><Button variant="outline" size="sm" onClick={() => playFarida("goodMorning")} className="mt-3 rounded-full bg-card"><Volume2 size={14} />{ar ? "اسمعها بصوت فريدة" : "Hear it from Farida"}</Button></div>}
-              <div className="mt-5 flex justify-end"><Button disabled={pick === null} onClick={() => { if (checked) { setChecked(false); setPick(null); setCelebrating(false); } else { setChecked(true); setCelebrating(pick === 0); playFarida(pick === 0 ? "greatJob" : "tryAgain"); } }} className="h-12 w-full rounded-full px-6 sm:w-auto">{checked ? t.again : t.check}{checked ? <Arrow size={16} /> : <Check size={16} />}</Button></div>
+          <section id="journey" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-7 md:px-8 md:py-9">
+            <div className="mb-5 flex items-end justify-between gap-3"><div><p className="mb-2 text-xs font-semibold text-primary">{t.journeySub} · A1</p><h2 className="text-xl font-semibold sm:text-2xl">{t.journey}</h2></div><span className="hidden text-xs text-muted-foreground sm:block">{t.unit}</span></div>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-8 py-3 sm:grid-cols-3 md:grid-cols-5 md:gap-x-5">
+              {lessons.map((item, i) => {
+                const Icon = sceneIcons[i];
+                const selected = lessonIndex === i;
+                return <div key={item.id} className="flex min-w-0 flex-col items-center text-center"><div className="lesson-balloon mb-7"><Button variant="outline" onClick={() => selectLesson(i)} aria-pressed={selected} aria-label={`${item.title[lang]} · ${t.statuses[i]}`} className={cn("balloon-button relative h-full w-full flex-col gap-2 whitespace-normal rounded-full border-2 p-3", tileThemes[i], selected && "ring-4 ring-primary/20")}><Icon size={34} strokeWidth={1.6} /><span className="text-sm font-semibold leading-5">{item.title[lang]}</span><span className="absolute end-3 top-4 flex h-6 w-6 items-center justify-center rounded-full bg-card/80"><Chevron size={14} /></span></Button></div><span className={cn("text-xs font-medium", selected ? "text-primary" : "text-muted-foreground")}>{t.statuses[i]}</span></div>;
+              })}
             </div>
-          </div>
-          <aside className="flex flex-col justify-center border-t-2 border-accent py-6 md:px-5">
-            <div className="flex items-center gap-3"><div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-accent/35"><img src={farida.url} alt="" className="absolute -top-1 left-1/2 w-[140px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-muted-foreground">{t.note}</p><h2 className="mt-1 text-xl font-semibold">{t.bottom}</h2></div></div>
-            <blockquote className="mt-5 border-s-2 border-secondary ps-4 text-base leading-8 text-muted-foreground">“{t.noteBody}”</blockquote>
-            <div className="mt-6 flex items-center gap-2 text-xs text-primary"><Sparkles size={15} />{t.footer}<span className="text-secondary">♥</span></div>
-          </aside>
-        </section>
+          </section>
+
+          <section id="scene" className="mx-auto grid max-w-6xl scroll-mt-6 gap-6 px-5 pb-12 md:grid-cols-[1.6fr_1fr] md:px-8">
+            <div className="lesson-card overflow-hidden rounded-[28px] border-2 border-primary/15 bg-card">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-muted px-5 py-5 sm:px-7">
+                <div className="flex items-center gap-3"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground"><BookOpen size={25} /></span><div><p className="mb-1 text-xs text-primary">{t.sample} · {lessonIndex + 1}/{lessons.length}</p><h2 data-testid="lesson-title" className="text-lg font-semibold">{lesson.title[lang]}</h2></div></div>
+                <Button variant="outline" size="sm" onClick={() => playFarida(lesson.introClip)} className="rounded-full bg-card text-primary"><Volume2 size={15} />{t.introButton}</Button>
+              </div>
+              <div className="px-5 py-6 sm:px-7">
+                <div className="mb-5 flex items-center gap-2" aria-label={`${stage === "quiz" ? lesson.moments.length + 1 : momentIndex + 1} ${t.of} ${lesson.moments.length + 1}`}>
+                  {[...lesson.moments, null].map((_, i) => {
+                    const current = stage === "quiz" ? lesson.moments.length : momentIndex;
+                    return <span key={i} className={cn("h-2 flex-1 rounded-full bg-muted", i <= current && "bg-primary")} />;
+                  })}
+                </div>
+
+                {stage === "moments" ? <>
+                  <div className="flex items-center gap-3"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-peach"><img src={farida.url} alt="" className="absolute -top-1 left-1/2 w-[85px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-primary">{t.moment} {momentIndex + 1} {t.of} {lesson.moments.length}</p><h3 className="mt-1 text-lg font-semibold leading-7">{ar ? moment.arabic : moment.english}</h3></div></div>
+                  <div className="question-bubble relative my-5 rounded-[22px] border border-accent/60 bg-accent/20 px-5 py-6 text-center"><p dir="ltr" className="font-latin text-xl font-semibold">{moment.phrase}</p></div>
+                  <Button variant="secondary" onClick={() => playFarida(moment.clip)} className="mb-4 w-full rounded-full"><Volume2 size={17} />{t.listenFarida}</Button>
+                  <LessonAudio arabic={ar} text={moment.phrase} />
+                  <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-between"><Button variant="outline" onClick={goQuiz} className="h-12 rounded-full">{t.skip}</Button><Button onClick={nextMoment} className="h-12 rounded-full px-6">{momentIndex < lesson.moments.length - 1 ? t.next : t.toQuiz}<Arrow size={16} /></Button></div>
+                </> : <>
+                  <div className="flex items-center gap-3"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-peach"><img src={farida.url} alt="" className="absolute -top-1 left-1/2 w-[85px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-primary">{t.questionTitle}</p><h3 className="mt-1 text-lg font-semibold leading-7">{ar ? lesson.question.arabic : lesson.question.english}</h3></div></div>
+                  <div className="question-bubble relative my-5 rounded-[22px] border border-accent/60 bg-accent/20 px-5 py-5 text-center"><p dir="ltr" className="font-latin text-lg font-semibold">{lesson.question.choices[lesson.question.answer]}</p></div>
+                  {lesson.question.questionClip && <Button variant="secondary" onClick={() => playFarida(lesson.question.questionClip!)} className="mb-4 w-full rounded-full"><Volume2 size={17} />{t.listenFarida}</Button>}
+                  <LessonAudio arabic={ar} text={lesson.question.choices[lesson.question.answer]} />
+                  <div className="grid gap-2.5 sm:grid-cols-2" dir="ltr">
+                    {lesson.question.choices.map((choice, i) => <Button key={choice} variant="outline" disabled={checked} onClick={() => setPick(i)} aria-pressed={pick === i} className={cn("min-h-14 h-auto justify-start gap-3 whitespace-normal rounded-2xl border-2 border-border bg-background px-3 py-3 text-start font-latin text-sm disabled:opacity-100", pick === i && "border-primary bg-primary/5 text-primary ring-1 ring-primary", checked && i === lesson.question.answer && "border-success bg-success-soft text-success", checked && pick === i && i !== lesson.question.answer && "border-destructive text-destructive")}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-current/20 bg-card text-xs">{checked && i === lesson.question.answer ? <Check size={14} /> : String.fromCharCode(65 + i)}</span>{choice}</Button>)}
+                  </div>
+                  {checked && <div role="status" className={cn("mt-5 rounded-md p-4 text-sm", pick === lesson.question.answer ? "bg-success-soft text-success" : "bg-secondary/10 text-foreground")}><p className="flex items-center gap-2 font-semibold"><CheckCircle2 size={18} />{pick === lesson.question.answer ? t.right : t.wrong}</p>{pick !== lesson.question.answer && <p dir="ltr" className="mt-2 font-latin">{lesson.question.choices[lesson.question.answer]}</p>}<p className="mt-2 leading-6">{lesson.question.explanation[lang]}</p><div className="mt-3 flex flex-wrap gap-2"><Button variant="outline" size="sm" onClick={() => playFarida(lesson.question.answerClip)} className="rounded-full bg-card"><Volume2 size={14} />{t.hearAnswer}</Button>{pick === lesson.question.answer && lessonIndex < lessons.length - 1 && <Button size="sm" onClick={() => selectLesson(lessonIndex + 1, false)} className="rounded-full">{t.nextLesson}<Arrow size={14} /></Button>}{pick === lesson.question.answer && lessonIndex === lessons.length - 1 && <span className="text-xs font-semibold">{t.finished}</span>}</div></div>}
+                  <div className="mt-5 flex justify-end"><Button disabled={pick === null} onClick={checkAnswer} className="h-12 w-full rounded-full px-6 sm:w-auto">{checked ? t.again : t.check}{checked ? <Arrow size={16} /> : <Check size={16} />}</Button></div>
+                </>}
+              </div>
+            </div>
+            <aside className="flex flex-col justify-center border-t-2 border-accent py-6 md:px-5">
+              <div className="flex items-center gap-3"><div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-accent/35"><img src={farida.url} alt="" className="absolute -top-1 left-1/2 w-[140px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-muted-foreground">{t.note}</p><h2 className="mt-1 text-xl font-semibold">{t.bottom}</h2></div></div>
+              <blockquote className="mt-5 border-s-2 border-secondary ps-4 text-base leading-8 text-muted-foreground">“{t.noteBody}”</blockquote>
+              <p className="mt-4 text-sm font-semibold text-primary">{lesson.subtitle[lang]}</p>
+              <div className="mt-6 flex items-center gap-2 text-xs text-primary"><Sparkles size={15} />{t.footer}<span className="text-secondary">♥</span></div>
+            </aside>
+          </section>
         </div>
       </main>
       <FaridaCelebration visible={celebrating} arabic={ar} onClose={closeCelebration} />

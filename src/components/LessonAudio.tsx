@@ -9,7 +9,7 @@ const accents = [
   { code: "en-AU", ar: "أسترالية", en: "Australian" },
 ];
 
-export default function LessonAudio({ arabic }: { arabic: boolean }) {
+export default function LessonAudio({ arabic, text }: { arabic: boolean; text: string }) {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [accent, setAccent] = useState("en-GB");
   const [voiceId, setVoiceId] = useState("");
