@@ -14,7 +14,7 @@ export default {
       },
     },
     extend: {
-      fontFamily: { display: ["\"Baloo Bhaijaan 2\"", "Fredoka", "sans-serif"], latin: ["Fredoka", "sans-serif"] },
+      fontFamily: { display: ["\"Baloo Bhaijaan 2\"", "Space Grotesk", "sans-serif"], body: ["\"Readex Pro\"", "sans-serif"], latin: ["Space Grotesk", "sans-serif"] },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

@@ -4,47 +4,35 @@
 
 @layer base {
   :root {
-    --background: 40 60% 97%;
-    --foreground: 200 45% 14%;
-    --card: 0 0% 100%;
-    --card-foreground: 200 45% 14%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 200 45% 14%;
-    --primary: 178 72% 36%;
-    --primary-foreground: 0 0% 100%;
-    --primary-deep: 180 75% 26%;
-    --secondary: 38 95% 55%;
-    --secondary-foreground: 25 60% 15%;
-    --secondary-deep: 30 85% 42%;
-    --muted: 40 35% 91%;
-    --muted-foreground: 200 15% 42%;
-    --accent: 12 88% 60%;
-    --accent-foreground: 0 0% 100%;
-    --accent-deep: 10 75% 45%;
-    --destructive: 0 80% 58%;
+    --background: 36 38% 93%;
+    --foreground: 230 30% 12%;
+    --card: 38 45% 97%;
+    --card-foreground: 230 30% 12%;
+    --popover: 38 45% 97%;
+    --popover-foreground: 230 30% 12%;
+    --primary: 230 30% 12%;
+    --primary-foreground: 38 45% 96%;
+    --secondary: 350 75% 52%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 36 25% 86%;
+    --muted-foreground: 230 10% 40%;
+    --accent: 44 95% 58%;
+    --accent-foreground: 230 30% 12%;
+    --teal: 172 55% 34%;
+    --destructive: 0 75% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 40 30% 86%;
-    --input: 40 30% 86%;
-    --ring: 178 72% 36%;
-    --radius: 1.25rem;
-    --gradient-nile: linear-gradient(160deg, hsl(178 72% 36%), hsl(200 70% 30%));
-    --gradient-sunset: linear-gradient(135deg, hsl(38 95% 55%), hsl(12 88% 60%));
+    --border: 230 30% 12%;
+    --input: 230 30% 12%;
+    --ring: 350 75% 52%;
+    --radius: 0.35rem;
   }
 }
-
 @layer base {
   * { @apply border-border; }
   body { @apply bg-background text-foreground font-display antialiased; }
 }
-
 @layer components {
-  .btn-3d { @apply rounded-2xl font-bold transition-all active:translate-y-1; }
-  .btn-primary3d { @apply btn-3d bg-primary text-primary-foreground shadow-[0_5px_0_hsl(var(--primary-deep))] active:shadow-none; }
-  .btn-sun3d { @apply btn-3d bg-secondary text-secondary-foreground shadow-[0_5px_0_hsl(var(--secondary-deep))] active:shadow-none; }
-  .btn-ghost3d { @apply btn-3d bg-card text-foreground border-2 border-border shadow-[0_4px_0_hsl(var(--border))] active:shadow-none; }
-  .bg-nile { background: var(--gradient-nile); }
-  .bg-sunset { background: var(--gradient-sunset); }
+  .ink-card { @apply bg-card border-2 rounded-md shadow-[6px_6px_0_hsl(var(--foreground))]; }
+  .ink-btn { @apply border-2 rounded-md font-bold transition-transform hover:-translate-y-0.5 shadow-[3px_3px_0_hsl(var(--foreground))] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none; }
+  .paper { background-image: radial-gradient(hsl(var(--foreground) / .07) 1px, transparent 1px); background-size: 14px 14px; }
 }
-
-@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
-.floaty { animation: floaty 3.5s ease-in-out infinite; }
