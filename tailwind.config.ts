@@ -14,8 +14,11 @@ export default {
       },
     },
     extend: {
-      fontFamily: { display: ["\"Baloo Bhaijaan 2\"", "Space Grotesk", "sans-serif"], body: ["\"Readex Pro\"", "sans-serif"], latin: ["Space Grotesk", "sans-serif"] },
+      fontFamily: { display: ["Lalezar", "sans-serif"], body: ["\"Readex Pro\"", "sans-serif"], latin: ["Space Grotesk", "sans-serif"] },
       colors: {
+        hero: { DEFAULT: "hsl(var(--hero))", foreground: "hsl(var(--hero-foreground))" },
+        success: { DEFAULT: "hsl(var(--success))", soft: "hsl(var(--success-soft))" },
+        lilac: { DEFAULT: "hsl(var(--lilac))", foreground: "hsl(var(--lilac-foreground))" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

@@ -1,108 +1,111 @@
 import { useState } from "react";
-import { Globe, Mic, Send, Ticket, ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Coffee, Globe, Headphones, LockKeyhole, MessageCircle, Sparkles, Volume2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import farida from "@/assets/farida-welcome.png.asset.json";
 
 type Lang = "ar" | "en";
-const T = {
-  ar: { brand: "فهلوي", tag: "إنجليزي على الطريقة المصرية", h1a: "اتكلم إنجليزي", h1b: "زي ما بتهزر مع صحابك", sub: "مش حفظ قواعد. مواقف حقيقية من يومك — القهوة، التاكسي، الإنترفيو — وشرح بالعامية.", cta: "احجز أول رحلة", line: "خط الرحلة", stops: ["التعارف", "القهوة", "التاكسي", "السوق", "الإنترفيو", "السفر"], now: "انت هنا", chat: "موقف: في القهوة", hint: "اكتب ردك بالإنجليزي…", tip: "💡 حلوة! بس قول \"please\" في الآخر عشان تبقى ذوق.", f: [["٠١","مواقف مش دروس","كل محطة موقف هتعيشه فعلاً"],["٠٢","مدرّس بالعامية","بيصححلك ويهزر معاك"],["٠٣","ميكروفون فهلوي","اتكلم وخد تقييم لنطقك"]] },
-  en: { brand: "Fahlawy", tag: "English, the Egyptian way", h1a: "Speak English", h1b: "like you joke with friends", sub: "No grammar drills. Real situations from your day — café, taxi, interview — explained in Egyptian Arabic.", cta: "Book your first ride", line: "The route", stops: ["Intro", "Café", "Taxi", "Market", "Interview", "Travel"], now: "You're here", chat: "Scene: at the café", hint: "Type your reply in English…", tip: "💡 Nice! Add \"please\" at the end to sound polite.", f: [["01","Scenes, not lessons","Every stop is a real situation"],["02","A tutor in Egyptian","Corrects you and jokes along"],["03","Fahlawy mic","Speak and get pronunciation feedback"]] },
+const copy = {
+  ar: { brand: "فريدة", tag: "إنجليزي بروح مصرية", learn: "رحلتي", practice: "تدريب", hello: "أهلاً بيك في عالم فريدة", title: "فريدة", headline: "الإنجليزي أحلى لما نتعلمه سوا!", intro: "هاي! أنا فريدة. هنحكي، ونجرب، ونغلط عادي… لحد ما تتكلم إنجليزي بثقة.", start: "يلا نبدأ سوا", small: "٥ دقايق ليك، تفرق في يومك", speech: "جاهز؟ أنا معاك!", journey: "كل خطوة، حكاية جديدة", journeySub: "الوحدة الأولى", unit: "إنجليزي من يومك", scene: "في القهوة", sceneSub: "أول قهوة… بالإنجليزي!", duration: "٥ دقايق", scenes: ["أهلاً وسهلاً", "في القهوة", "في الطريق", "في الشغل"], statuses: ["ابدأ هنا", "موقف جديد", "قريباً", "قريباً"], lesson: "نجرب سوا؟", sample: "تجربة صغيرة", question: "تقول إزاي بالإنجليزي؟", phrase: "واحد قهوة، لو سمحت", check: "اتأكد من إجابتي", right: "عاش! كده طلبت قهوتك بذوق", wrong: "ولا يهمك، نجرب تاني!", explanation: "بنقول please عشان نطلب بذوق. كلمة صغيرة، بس بتفرق!", again: "نجرب تاني", listen: "اسمع الجملة", note: "فريدة بتقولك", noteBody: "مش لازم تكون مثالي. كل كلمة بتجربها، بتقرّبك خطوة.", bottom: "خطوة صغيرة النهارده، ثقة أكبر بكرة.", daily: "على مهلك", dailyBody: "٥ دقايق كل يوم", dialect: "بالمصري", dialectBody: "شرح قريب منك", real: "من حياتك", realBody: "مواقف مش حفظ", footer: "بنتعلم سوا، كلمة بكلمة" },
+  en: { brand: "Farida", tag: "English with an Egyptian soul", learn: "My journey", practice: "Practice", hello: "Welcome to Farida’s world", title: "Farida", headline: "English is better together!", intro: "Hi! I’m Farida. We’ll chat, try, and make mistakes… until you speak English with confidence.", start: "Let’s start together", small: "Five minutes for a brighter day", speech: "Ready? I’m with you!", journey: "Every step, a new story", journeySub: "Unit one", unit: "Everyday English", scene: "At the café", sceneSub: "Your first coffee… in English!", duration: "5 minutes", scenes: ["Say hello", "At the café", "On the road", "At work"], statuses: ["Start here", "A new scene", "Coming soon", "Coming soon"], lesson: "Shall we try?", sample: "A little practice", question: "How do you say this in English?", phrase: "واحد قهوة، لو سمحت", check: "Check my answer", right: "Great! You ordered politely", wrong: "No worries, let’s try again!", explanation: "Add ‘please’ to make your request polite. One little word makes a big difference!", again: "Try again", listen: "Listen to the sentence", note: "A word from Farida", noteBody: "You don’t have to be perfect. Every word you try takes you a step closer.", bottom: "A small step today. More confidence tomorrow.", daily: "At your pace", dailyBody: "Five minutes a day", dialect: "In Egyptian", dialectBody: "A familiar explanation", real: "From your life", realBody: "Real scenes, not drills", footer: "Learning together, word by word" },
 };
-
-const script = [
-  { me: false, en: "Hi! What can I get you?", ar: "أهلاً! تحب تشرب إيه؟" },
-  { me: true, en: "One coffee", ar: "" },
-];
+const choices = ["One coffee, please", "Where is the station?", "Good morning", "I am hungry"];
+const sceneIcons = [MessageCircle, Coffee, Headphones, BookOpen];
 
 export default function Index() {
   const [lang, setLang] = useState<Lang>("ar");
-  const [msgs, setMsgs] = useState(script);
-  const [txt, setTxt] = useState("");
-  const t = T[lang]; const ar = lang === "ar"; const Arrow = ar ? ArrowLeft : ArrowRight;
-
-  const send = () => { if (!txt.trim()) return; setMsgs([...msgs, { me: true, en: txt, ar: "" }, { me: false, en: "Sure! Coming right up ☕", ar: "حاضر! ثواني وتكون عندك" }]); setTxt(""); };
+  const [pick, setPick] = useState<number | null>(null);
+  const [checked, setChecked] = useState(false);
+  const t = copy[lang];
+  const ar = lang === "ar";
+  const Arrow = ar ? ArrowLeft : ArrowRight;
+  const Chevron = ar ? ChevronLeft : ChevronRight;
+  const goLesson = () => document.getElementById("scene")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const speak = () => {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance("One coffee, please");
+    utterance.lang = "en-GB";
+    utterance.rate = 0.8;
+    window.speechSynthesis.speak(utterance);
+  };
 
   return (
-    <div dir={ar ? "rtl" : "ltr"} className="min-h-screen paper font-body">
-      <header className="border-b-2 bg-background">
-        <div className="max-w-6xl mx-auto flex items-center justify-between px-5 py-4">
-          <div className="flex items-baseline gap-3">
-            <span className={cn("text-4xl", ar ? "font-display" : "font-latin font-bold")}>{t.brand}</span>
-            <span className="hidden sm:inline text-sm text-muted-foreground">{t.tag}</span>
-          </div>
-          <button onClick={() => setLang(ar ? "en" : "ar")} className="ink-btn bg-accent px-3 py-1.5 flex items-center gap-2 text-sm"><Globe className="w-4 h-4" />{ar ? "English" : "عربي"}</button>
+    <div dir={ar ? "rtl" : "ltr"} className={cn("min-h-screen", !ar && "font-latin")}>
+      <header className="border-b bg-card">
+        <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
+          <a href="#" className="flex items-center gap-2.5" aria-label={t.brand}>
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary"><Sparkles size={23} /></span>
+            <span className={cn("text-4xl leading-none text-primary", ar ? "brand" : "font-bold text-3xl")}>{t.brand}</span>
+            <span className="ms-3 hidden text-xs text-muted-foreground md:block">{t.tag}</span>
+          </a>
+          <nav className="hidden items-center gap-7 text-sm sm:flex">
+            <a href="#journey" className="flex items-center gap-2 font-semibold text-primary"><BookOpen size={17} />{t.learn}</a>
+            <a href="#scene" className="text-muted-foreground">{t.practice}</a>
+          </nav>
+          <Button variant="outline" size="sm" onClick={() => setLang(ar ? "en" : "ar")} className="gap-2 border-border bg-card"><Globe size={15} />{ar ? "English" : "عربي"}</Button>
         </div>
       </header>
 
-      <section className="max-w-6xl mx-auto px-5 pt-14 pb-10 grid md:grid-cols-[1.2fr_1fr] gap-10 items-center">
-        <div>
-          <h1 className={cn("leading-[1.05] mb-6", ar ? "font-display text-6xl md:text-8xl" : "font-latin font-bold text-5xl md:text-7xl")}>
-            {t.h1a}<br /><span className="text-secondary">{t.h1b}</span>
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-lg mb-8">{t.sub}</p>
-          <a href="#scene" className="ink-btn inline-flex items-center gap-2 bg-secondary text-secondary-foreground px-7 py-3 text-lg"><Ticket className="w-5 h-5" />{t.cta}<Arrow className="w-5 h-5" /></a>
-        </div>
-        <div className="relative h-80">
-          <div className="absolute inset-6 ink-card bg-accent rotate-3" />
-          <div className="absolute inset-6 ink-card -rotate-2 p-6 flex flex-col justify-between">
-            <div className="flex justify-between font-latin text-sm font-bold"><span>CAIRO ➜ LONDON</span><span>No. 001</span></div>
-            <div className={cn("text-5xl", ar ? "font-display" : "font-latin font-bold")}>"Excuse me…"</div>
-            <div className="text-xl">= «لو سمحت يا كابتن…»</div>
-            <div className="border-t-2 border-dashed pt-3 flex justify-between text-sm"><span>{t.line}</span><span className="font-latin font-bold">A1 · 5 min</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section className="max-w-6xl mx-auto px-5 pb-12">
-        <div className="ink-card p-6">
-          <p className="text-sm font-bold text-muted-foreground mb-6">{t.line}</p>
-          <div className="relative">
-            <div className="absolute top-3 inset-x-3 h-2 bg-muted rounded-full" />
-            <div className="absolute top-3 start-3 h-2 bg-secondary rounded-full" style={{ width: "36%" }} />
-            <div className="relative grid grid-cols-6">
-              {t.stops.map((s, i) => (
-                <div key={s} className="flex flex-col items-center gap-2 text-center">
-                  <div className={cn("w-8 h-8 rounded-full border-2 bg-card", i < 2 && "bg-secondary", i === 2 && "bg-accent ring-4 ring-accent/40")} />
-                  <span className={cn("text-sm font-semibold", i > 2 && "text-muted-foreground")}>{s}</span>
-                  {i === 2 && <span className="text-xs bg-primary text-primary-foreground px-2 py-0.5 rounded">{t.now}</span>}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="max-w-6xl mx-auto px-5 pb-20 grid lg:grid-cols-[1fr_1.3fr] gap-8 items-start">
-        <div className="grid gap-5">
-          {t.f.map(([n, h, p]) => (
-            <div key={n} className="flex gap-4 items-start border-b-2 pb-5">
-              <span className="font-latin font-bold text-4xl text-secondary">{n}</span>
-              <div><h3 className={cn("text-2xl", ar ? "font-display" : "font-latin font-bold")}>{h}</h3><p className="text-muted-foreground">{p}</p></div>
-            </div>
-          ))}
-        </div>
-
-        <div id="scene" className="ink-card overflow-hidden">
-          <div className="bg-primary text-primary-foreground px-5 py-3 flex justify-between items-center">
-            <span className="font-semibold">{t.chat}</span><span className="text-xl">☕</span>
-          </div>
-          <div className="p-5 space-y-4 min-h-[300px] bg-background/60">
-            {msgs.map((m, i) => (
-              <div key={i} className={cn("flex", m.me ? "justify-start" : "justify-end")} dir="ltr">
-                <div className={cn("max-w-[75%] border-2 rounded-md px-4 py-2", m.me ? "bg-accent" : "bg-card")}>
-                  <p className="font-latin font-bold">{m.en}</p>
-                  {m.ar && <p dir="rtl" className="text-sm text-muted-foreground">{m.ar}</p>}
-                </div>
+      <main>
+        <section className="farida-hero relative overflow-hidden">
+          <div className="relative mx-auto grid max-w-6xl items-center px-6 pt-7 sm:grid-cols-[1.2fr_1fr] sm:px-8 sm:py-9">
+            <div className="relative z-10 max-w-xl pb-2 sm:py-4">
+              <p className="mb-3 flex items-center gap-2 text-xs text-hero-foreground/80"><Sparkles size={15} className="text-accent" />{t.hello}</p>
+              <h1 className={cn("mb-0 text-6xl leading-none text-hero-foreground md:text-7xl", ar ? "brand" : "font-bold")}>{t.title}<span className="text-accent">.</span></h1>
+              <h2 className="mt-3 text-2xl font-semibold leading-relaxed md:text-3xl">{t.headline}</h2>
+              <p className="mt-3 max-w-md text-sm leading-7 text-hero-foreground/80 md:text-base">{t.intro}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-4">
+                <Button variant="secondary" size="lg" onClick={goLesson} className="h-12 px-6 font-semibold">{t.start}<Arrow size={18} /></Button>
+                <span className="flex items-center gap-1.5 text-xs text-hero-foreground/75"><Clock3 size={14} />{t.small}</span>
               </div>
-            ))}
-            <div className="border-2 border-dashed border-teal rounded-md px-4 py-2 text-sm" style={{ borderColor: "hsl(var(--teal))" }}>{t.tip}</div>
+            </div>
+            <div className="relative mx-auto h-[225px] w-full max-w-[380px] sm:h-[360px] md:h-[385px]">
+              <img src={farida.url} alt={ar ? "فريدة، بنوتة مصرية كرتونية بتلوح بإيدها" : "Farida, a cheerful Egyptian cartoon girl waving"} className="farida-character absolute inset-x-0 bottom-0 mx-auto h-full w-full object-contain" />
+              <div className="absolute end-0 top-8 rotate-3 rounded-lg bg-card px-3 py-2 text-xs font-semibold text-primary shadow-sm sm:top-14">{t.speech}<span className="ms-1">✌️</span></div>
+              <div dir="ltr" className="absolute start-0 bottom-10 -rotate-6 rounded-lg border border-hero-foreground/25 bg-hero px-3 py-2 font-latin text-sm text-accent sm:bottom-20">Hello, world! ✨</div>
+            </div>
           </div>
-          <div className="border-t-2 p-3 flex gap-2" dir="ltr">
-            <button className="ink-btn bg-secondary text-secondary-foreground p-3" aria-label="mic"><Mic className="w-5 h-5" /></button>
-            <input value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => e.key === "Enter" && send()} placeholder={t.hint} dir="auto" className="flex-1 border-2 rounded-md px-3 bg-card font-latin outline-none focus:ring-2 ring-ring" />
-            <button onClick={send} className="ink-btn bg-accent p-3" aria-label="send"><Send className="w-5 h-5" /></button>
-          </div>
+        </section>
+
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-b px-6 py-4 sm:px-8 sm:py-5">
+          {[[Clock3, t.daily, t.dailyBody], [MessageCircle, t.dialect, t.dialectBody], [BookOpen, t.real, t.realBody]].map(([Icon, label, subtitle], i) => {
+            const FeatureIcon = Icon as typeof Clock3;
+            return <div key={i} className="flex items-center gap-2 sm:gap-3"><FeatureIcon size={20} className={i === 1 ? "text-secondary" : "text-primary"} /><div><p className="text-xs font-semibold sm:text-sm">{label as string}</p><p className="mt-1 hidden text-xs text-muted-foreground sm:block">{subtitle as string}</p></div></div>;
+          })}
         </div>
-      </section>
+
+        <section id="journey" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-7 md:px-8 md:py-9">
+          <div className="mb-5 flex items-end justify-between gap-3"><div><p className="mb-2 text-xs font-semibold text-primary">{t.journeySub} · A1</p><h2 className="text-xl font-semibold sm:text-2xl">{t.journey}</h2></div><span className="hidden text-xs text-muted-foreground sm:block">{t.unit}</span></div>
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            {t.scenes.map((name, i) => {
+              const Icon = sceneIcons[i];
+              return <Button key={name} variant="outline" disabled={i > 1} onClick={goLesson} className={cn("lesson-card h-auto min-h-[112px] justify-start gap-3 whitespace-normal border-border bg-card px-3 py-4 text-start hover:bg-primary/5 disabled:opacity-65 sm:px-4", i === 0 && "border-primary/40 bg-primary/5")}><span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", i === 0 ? "bg-primary text-primary-foreground" : i === 1 ? "bg-secondary/10 text-secondary" : "bg-muted text-muted-foreground")}><Icon size={20} /></span><span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{name}</span><span className="mt-2 block text-[11px] text-muted-foreground">{t.statuses[i]}</span></span>{i > 1 ? <LockKeyhole size={13} /> : <Chevron size={15} className="hidden sm:block" />}</Button>;
+            })}
+          </div>
+        </section>
+
+        <section id="scene" className="mx-auto grid max-w-6xl scroll-mt-6 gap-6 px-5 pb-12 md:grid-cols-[1.6fr_1fr] md:px-8">
+          <div className="lesson-card overflow-hidden rounded-lg border bg-card">
+            <div className="flex items-center justify-between gap-3 border-b px-5 py-4"><h2 className="flex items-center gap-2 font-semibold"><Coffee size={19} className="text-secondary" />{t.scene}</h2><span className="text-xs text-muted-foreground">{t.sample}</span></div>
+            <div className="px-5 py-6 sm:px-7">
+              <p className="text-xs text-primary">{t.lesson}</p><h3 className="mt-2 text-lg font-semibold">{t.question}</h3>
+              <div className="my-5 flex items-center justify-between gap-3 rounded-md bg-muted/70 p-4"><p dir="rtl" className="font-body text-lg font-semibold">«{t.phrase}»</p><Button variant="ghost" size="icon" aria-label={t.listen} title={t.listen} onClick={speak} className="shrink-0 text-primary"><Volume2 size={20} /></Button></div>
+              <div className="grid gap-2.5 sm:grid-cols-2" dir="ltr">
+                {choices.map((choice, i) => <Button key={choice} variant="outline" disabled={checked} onClick={() => setPick(i)} aria-pressed={pick === i} className={cn("h-12 justify-start whitespace-normal border-border bg-card px-3 text-start font-latin text-sm disabled:opacity-100", pick === i && "border-primary bg-primary/5 text-primary ring-1 ring-primary", checked && i === 0 && "border-success bg-success-soft text-success", checked && pick === i && i !== 0 && "border-destructive text-destructive")}><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-current/20 text-xs">{checked && i === 0 ? <Check size={14} /> : String.fromCharCode(65 + i)}</span>{choice}</Button>)}
+              </div>
+              {checked && <div role="status" className={cn("mt-5 rounded-md p-4 text-sm", pick === 0 ? "bg-success-soft text-success" : "bg-secondary/10 text-foreground")}><p className="flex items-center gap-2 font-semibold"><CheckCircle2 size={18} />{pick === 0 ? t.right : t.wrong}</p>{pick !== 0 && <p dir="ltr" className="mt-2 font-latin">One coffee, please</p>}<p className="mt-2 leading-6">{t.explanation}</p></div>}
+              <div className="mt-5 flex justify-end"><Button disabled={pick === null} onClick={() => { if (checked) { setChecked(false); setPick(null); } else setChecked(true); }} className="h-11 px-6">{checked ? t.again : t.check}{checked ? <Arrow size={16} /> : <Check size={16} />}</Button></div>
+            </div>
+          </div>
+          <aside className="flex flex-col justify-center py-2 md:px-5">
+            <div className="flex items-center gap-3"><div className="relative h-16 w-16 overflow-hidden rounded-full bg-primary/10"><img src={farida.url} alt="" className="absolute -top-1 left-1/2 w-[95px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-muted-foreground">{t.note}</p><h2 className="mt-1 text-xl font-semibold">{t.bottom}</h2></div></div>
+            <blockquote className="mt-5 border-s-2 border-secondary ps-4 text-base leading-8 text-muted-foreground">“{t.noteBody}”</blockquote>
+            <div className="mt-6 flex items-center gap-2 text-xs text-primary"><Sparkles size={15} />{t.footer}<span className="text-secondary">♥</span></div>
+          </aside>
+        </section>
+      </main>
+      <footer className="border-t px-5 py-5 text-center text-xs text-muted-foreground">{t.brand} · {t.tag}</footer>
     </div>
   );
 }
