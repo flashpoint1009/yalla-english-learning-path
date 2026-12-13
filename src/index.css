@@ -44,6 +44,8 @@
   ::selection { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
 }
 @layer components {
+  .studio-select { display: block; width: 100%; min-width: 0; height: 40px; border: 1px solid hsl(var(--input)); border-radius: 6px; background: hsl(var(--card)); color: hsl(var(--foreground)); padding: 0 10px; font-size: 13px; }
+  .studio-select:focus { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
   .farida-hero { background: hsl(var(--hero)); color: hsl(var(--hero-foreground)); }
   .farida-character { filter: drop-shadow(0 12px 12px hsl(var(--foreground) / .12)); animation: arrive .7s ease-out both; }
   .lesson-card { box-shadow: var(--shadow-soft); }

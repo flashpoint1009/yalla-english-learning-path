@@ -1,0 +1,22 @@
+import { useEffect, useRef, useState } from "react";
+import { Upload, Volume2, Square } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { faridaClips } from "@/lib/faridaVoice";
+import { clipLabels, playRule, stopStudioAudio, type AudioRule } from "@/lib/studioModel";
+import { toast } from "sonner";
+export default function StudioAudioField({ value, onChange, text, label }: { value: AudioRule; onChange: (rule: AudioRule) => void; text: string; label: string }) {
+  const file = useRef<HTMLInputElement>(null); const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  useEffect(() => { const update = () => setVoices(window.speechSynthesis?.getVoices().filter(v => v.lang.startsWith("en")) ?? []); update(); window.speechSynthesis?.addEventListener("voiceschanged", update); return () => window.speechSynthesis?.removeEventListener("voiceschanged", update); }, []);
+  const update = (patch: Partial<AudioRule>) => onChange({ ...value, ...patch });
+  return <div className="mt-4 border-t pt-4"><p className="mb-3 flex items-center gap-2 text-sm font-semibold text-primary"><Volume2 size={16} />{label}</p>
+    <div className="grid gap-3 sm:grid-cols-2">
+      <label className="text-xs">مصدر الصوت<select aria-label={`${label} · المصدر`} className="studio-select mt-2" value={value.source} onChange={e => update({ source: e.target.value as AudioRule["source"] })}><option value="recording">مكتبة فريدة</option><option value="upload">تسجيل مرفوع</option><option value="device">صوت الجهاز الإنجليزي</option><option value="none">بدون صوت</option></select></label>
+      {value.source === "recording" && <label className="text-xs">المقطع<select aria-label={`${label} · المقطع`} className="studio-select mt-2 font-latin" value={value.clip} onChange={e => update({ clip: e.target.value })}>{Object.keys(faridaClips).map(key => <option key={key} value={key}>{clipLabels[key] ?? key}</option>)}</select></label>}
+      {value.source === "device" && <label className="text-xs">الصوت واللكنة<select aria-label={`${label} · صوت الجهاز`} className="studio-select mt-2" value={value.voice ?? ""} onChange={e => update({ voice: e.target.value })}><option value="">اختار صوت متاح على جهازك</option>{voices.map(v => <option value={v.voiceURI} key={v.voiceURI}>{v.name} · {v.lang}</option>)}</select></label>}
+      {value.source === "upload" && <div className="flex min-w-0 flex-wrap items-center gap-2"><Button variant="outline" onClick={() => file.current?.click()}><Upload />رفع صوت</Button><span className="break-all text-xs text-muted-foreground">{value.name || "MP3 / M4A / WAV"}</span></div>}
+    </div>
+    <input ref={file} type="file" accept="audio/*,.mp3,.m4a,.wav" className="hidden" aria-label={`${label} · رفع ملف`} onChange={async e => { const selected = e.target.files?.[0]; e.target.value = ""; if (!selected) return; if (!selected.type.startsWith("audio/") && !/\.(mp3|m4a|wav)$/i.test(selected.name)) { toast.error("اختار ملف صوت"); return; } try { const reader = new FileReader(); reader.onerror = () => toast.error("تعذر قراءة الملف"); reader.onload = () => { if (typeof reader.result !== "string") return; const mime = selected.type.startsWith("audio/") ? selected.type : selected.name.endsWith(".wav") ? "audio/wav" : selected.name.endsWith(".mp3") ? "audio/mpeg" : "audio/mp4"; update({ source: "upload", url: reader.result.replace(/^data:[^;]*;/, `data:${mime};`), name: selected.name }); }; reader.readAsDataURL(selected); } catch { toast.error("تعذر رفع الصوت"); } }} />
+    <div className="mt-3 flex flex-wrap items-center gap-3"><label className="flex items-center gap-2 text-xs"><input type="checkbox" checked={value.automatic} onChange={e => update({ automatic: e.target.checked })} />يتشغّل عند المحفّز</label><label className="flex items-center gap-2 text-xs">بعد<Input aria-label={`${label} · التأخير`} type="number" min={0} max={30} step={0.5} value={value.delay} onChange={e => update({ delay: Math.min(30, Math.max(0, Number(e.target.value))) })} className="h-8 w-20" />ثانية</label><Button size="sm" variant="ghost" disabled={value.source === "none" || (value.source === "upload" && !value.url) || (value.source === "device" && !value.voice)} onClick={() => playRule(value, text, true, () => toast.error("الصوت مش شغال؛ راجع الملف أو صوت الجهاز"))}><Volume2 />جرّب الصوت</Button><Button variant="ghost" size="icon" title="إيقاف الصوت" aria-label="إيقاف الصوت" onClick={stopStudioAudio}><Square /></Button></div>
+  </div>;
+}

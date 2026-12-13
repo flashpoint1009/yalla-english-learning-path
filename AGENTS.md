@@ -5,3 +5,7 @@
 - Keep answer celebrations in a separate dismissible, timed overlay that does not block lesson controls and respects reduced motion.
 - Use installed speech-synthesis voices for lesson audio; enable only accents with matching voices and never silently substitute another accent.
 - Keep the optional softer voice tone as a pitch adjustment of the selected device voice, not a claimed child recording, so voice availability stays honest.- Lesson moments play real recorded Farida clips via src/lib/faridaVoice.ts (asset pointers), keeping device TTS for other sentences.
+
+- Keep authoring drafts and published lesson snapshots separate in the shared IndexedDB studio store; explicit publication prevents unfinished edits appearing to learners.
+- Studio persistence and uploaded audio stay on the current browser, with portable validated JSON backups; do not imply shared accounts or cloud synchronization.
+- Route authored audio through the shared event scheduler so manual playback, delays and navigation cancellation use one policy.

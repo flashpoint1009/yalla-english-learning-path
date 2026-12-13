@@ -1,12 +1,14 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Apple, ArrowLeft, ArrowRight, BookOpen, Bus, Check, CheckCircle2, ChevronLeft, ChevronRight, Clock3, Globe, IceCreamCone, MessageCircle, Pencil, Sparkles, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import farida from "@/assets/farida-welcome.png.asset.json";
 import FaridaCelebration from "@/components/FaridaCelebration";
-import { playFarida, stopFarida } from "@/lib/faridaVoice";
 import LessonAudio from "@/components/LessonAudio";
-import { lessons } from "@/lib/lessons";
+import { useStudio } from "@/lib/studioStore";
+import { eventRule, playRule, stopStudioAudio, type StudioLesson } from "@/lib/studioModel";
+import { Link, useSearchParams } from "react-router-dom";
+import { toast } from "sonner";
 
 type Lang = "ar" | "en";
 const copy = {
@@ -23,6 +25,11 @@ const tileThemes = [
 ];
 
 export default function Index() {
+  const { data, ready } = useStudio();
+  const [params] = useSearchParams();
+  const previewId = params.get("preview");
+  const previewLesson = data.lessons.find(l => l.id === previewId);
+  const lessons = previewLesson ? [previewLesson] : (data.live ?? data.lessons.filter(l => l.published));
   const [lang, setLang] = useState<Lang>("ar");
   const [lessonIndex, setLessonIndex] = useState(0);
   const [momentIndex, setMomentIndex] = useState(0);
@@ -33,26 +40,30 @@ export default function Index() {
   const closeCelebration = useCallback(() => setCelebrating(false), []);
   const t = copy[lang];
   const ar = lang === "ar";
-  const lesson = lessons[lessonIndex];
-  const moment = lesson.moments[momentIndex];
+  const lesson = lessons[lessonIndex] ?? lessons[0] ?? data.lessons[0];
+  const moment = lesson.moments[momentIndex] ?? lesson.moments[0];
+  useEffect(() => () => stopStudioAudio(), []);
+  const playEvent = (item: StudioLesson, event: string, fallback: Parameters<typeof eventRule>[2], text: string, manual = false, automatic = true, ended?: () => void) => playRule(eventRule(item, event, fallback, automatic), text, manual, () => toast.error(ar ? "الصوت مش متاح دلوقتي" : "Audio unavailable"), ended);
   const Arrow = ar ? ArrowLeft : ArrowRight;
   const Chevron = ar ? ChevronLeft : ChevronRight;
   const goLesson = () => document.getElementById("scene")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  const resetAnswer = () => { setPick(null); setChecked(false); setCelebrating(false); };
+  const resetAnswer = () => { stopStudioAudio(); setPick(null); setChecked(false); setCelebrating(false); };
   const selectLesson = (index: number, scroll = true) => {
     setLessonIndex(index); setMomentIndex(0); setStage("moments"); resetAnswer();
-    playFarida(lessons[index].introClip);
+    const item = lessons[index];
+    playEvent(item, "intro", item.introClip, item.title.en, false, true, () => {
+      if (item.audio["moment:0"]?.automatic) playEvent(item, "moment:0", item.moments[0].clip, item.moments[0].phrase);
+    });
     if (scroll) goLesson();
   };
   const goQuiz = () => {
     setStage("quiz"); resetAnswer();
-    if (lesson.question.questionClip) playFarida(lesson.question.questionClip);
-    else stopFarida();
+    playEvent(lesson, "quiz", lesson.question.questionClip ?? "welcome", lesson.question.english, false, Boolean(lesson.question.questionClip));
   };
   const nextMoment = () => {
     if (momentIndex < lesson.moments.length - 1) {
       const next = momentIndex + 1;
-      setMomentIndex(next); playFarida(lesson.moments[next].clip);
+      setMomentIndex(next); playEvent(lesson, `moment:${next}`, lesson.moments[next].clip, lesson.moments[next].phrase);
     } else goQuiz();
   };
   const checkAnswer = () => {
@@ -60,11 +71,15 @@ export default function Index() {
     setChecked(true);
     const correct = pick === lesson.question.answer;
     setCelebrating(correct);
-    playFarida(correct ? lesson.completionClip : "tryAgain");
+    playEvent(lesson, correct ? "correct" : "wrong", correct ? lesson.completionClip : "tryAgain", correct ? lesson.question.explanation.en : "Try again!");
   };
+
+  if (!ready) return <div dir="rtl" className="p-10">بنفتح الدروس…</div>;
+  if (!lessons.length) return <div dir="rtl" className="space-y-4 p-10"><h1 className="text-xl">مفيش دروس ظاهرة للطالب لسه</h1><Button asChild><Link to="/builder">افتح الاستوديو</Link></Button></div>;
 
   return (
     <div dir={ar ? "rtl" : "ltr"} className={cn("min-h-screen", !ar && "font-latin")}>
+      {previewLesson && <div className="flex flex-wrap items-center justify-between gap-2 bg-accent px-5 py-3 text-sm"><span>معاينة المسودة · {previewLesson.title.ar}</span><Button variant="outline" size="sm" asChild><Link to="/builder">ارجع للاستوديو</Link></Button></div>}
       <header className="border-b bg-card">
         <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
           <a href="#" className="flex items-center gap-2.5" aria-label={t.brand}>
@@ -76,7 +91,7 @@ export default function Index() {
             <a href="#journey" className="flex items-center gap-2 font-semibold text-primary"><BookOpen size={17} />{t.learn}</a>
             <a href="#scene" className="text-muted-foreground">{t.practice}</a>
           </nav>
-          <Button variant="outline" size="sm" onClick={() => setLang(ar ? "en" : "ar")} className="gap-2 border-border bg-card"><Globe size={15} />{ar ? "English" : "عربي"}</Button>
+          <div className="flex items-center gap-2"><Button variant="ghost" size="sm" asChild><Link to="/builder"><Pencil size={15} />{ar ? "الاستوديو" : "Studio"}</Link></Button><Button variant="outline" size="sm" onClick={() => setLang(ar ? "en" : "ar")} className="gap-2 border-border bg-card"><Globe size={15} />{ar ? "English" : "عربي"}</Button></div>
         </div>
       </header>
 
@@ -113,9 +128,9 @@ export default function Index() {
             <div className="mb-5 flex items-end justify-between gap-3"><div><p className="mb-2 text-xs font-semibold text-primary">{t.journeySub} · A1</p><h2 className="text-xl font-semibold sm:text-2xl">{t.journey}</h2></div><span className="hidden text-xs text-muted-foreground sm:block">{t.unit}</span></div>
             <div className="grid grid-cols-2 gap-x-4 gap-y-8 py-3 sm:grid-cols-3 md:grid-cols-5 md:gap-x-5">
               {lessons.map((item, i) => {
-                const Icon = sceneIcons[i];
+                const Icon = sceneIcons[i % sceneIcons.length];
                 const selected = lessonIndex === i;
-                return <div key={item.id} className="flex min-w-0 flex-col items-center text-center"><div className="lesson-balloon mb-7"><Button variant="outline" onClick={() => selectLesson(i)} aria-pressed={selected} aria-label={`${item.title[lang]} · ${t.statuses[i]}`} className={cn("balloon-button relative h-full w-full flex-col gap-2 whitespace-normal rounded-full border-2 p-3", tileThemes[i], selected && "ring-4 ring-primary/20")}><Icon size={34} strokeWidth={1.6} /><span className="text-sm font-semibold leading-5">{item.title[lang]}</span><span className="absolute end-3 top-4 flex h-6 w-6 items-center justify-center rounded-full bg-card/80"><Chevron size={14} /></span></Button></div><span className={cn("text-xs font-medium", selected ? "text-primary" : "text-muted-foreground")}>{t.statuses[i]}</span></div>;
+                return <div key={item.id} className="flex min-w-0 flex-col items-center text-center"><div className="lesson-balloon mb-7"><Button variant="outline" onClick={() => selectLesson(i)} aria-pressed={selected} aria-label={`${item.title[lang]} · ${t.statuses[i] ?? item.subtitle[lang]}`} className={cn("balloon-button relative h-full w-full flex-col gap-2 whitespace-normal rounded-full border-2 p-3", tileThemes[i % tileThemes.length], selected && "ring-4 ring-primary/20")}><Icon size={34} strokeWidth={1.6} /><span className="text-sm font-semibold leading-5">{item.title[lang]}</span><span className="absolute end-3 top-4 flex h-6 w-6 items-center justify-center rounded-full bg-card/80"><Chevron size={14} /></span></Button></div><span className={cn("text-xs font-medium", selected ? "text-primary" : "text-muted-foreground")}>{t.statuses[i] ?? item.subtitle[lang]}</span></div>;
               })}
             </div>
           </section>
@@ -124,7 +139,7 @@ export default function Index() {
             <div className="lesson-card overflow-hidden rounded-[28px] border-2 border-primary/15 bg-card">
               <div className="flex flex-wrap items-center justify-between gap-3 bg-muted px-5 py-5 sm:px-7">
                 <div className="flex items-center gap-3"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground"><BookOpen size={25} /></span><div><p className="mb-1 text-xs text-primary">{t.sample} · {lessonIndex + 1}/{lessons.length}</p><h2 data-testid="lesson-title" className="text-lg font-semibold">{lesson.title[lang]}</h2></div></div>
-                <Button variant="outline" size="sm" onClick={() => playFarida(lesson.introClip)} className="rounded-full bg-card text-primary"><Volume2 size={15} />{t.introButton}</Button>
+                <Button variant="outline" size="sm" onClick={() => playEvent(lesson, "intro", lesson.introClip, lesson.title.en, true)} className="rounded-full bg-card text-primary"><Volume2 size={15} />{t.introButton}</Button>
               </div>
               <div className="px-5 py-6 sm:px-7">
                 <div className="mb-5 flex items-center gap-2" aria-label={`${stage === "quiz" ? lesson.moments.length + 1 : momentIndex + 1} ${t.of} ${lesson.moments.length + 1}`}>
@@ -137,18 +152,18 @@ export default function Index() {
                 {stage === "moments" ? <>
                   <div className="flex items-center gap-3"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-peach"><img src={farida.url} alt="" className="absolute -top-1 left-1/2 w-[85px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-primary">{t.moment} {momentIndex + 1} {t.of} {lesson.moments.length}</p><h3 className="mt-1 text-lg font-semibold leading-7">{ar ? moment.arabic : moment.english}</h3></div></div>
                   <div className="question-bubble relative my-5 rounded-[22px] border border-accent/60 bg-accent/20 px-5 py-6 text-center"><p dir="ltr" className="font-latin text-xl font-semibold">{moment.phrase}</p></div>
-                  <Button variant="secondary" onClick={() => playFarida(moment.clip)} className="mb-4 w-full rounded-full"><Volume2 size={17} />{t.listenFarida}</Button>
+                  <Button variant="secondary" onClick={() => playEvent(lesson, `moment:${momentIndex}`, moment.clip, moment.phrase, true)} className="mb-4 w-full rounded-full"><Volume2 size={17} />{t.listenFarida}</Button>
                   <LessonAudio arabic={ar} text={moment.phrase} />
                   <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-between"><Button variant="outline" onClick={goQuiz} className="h-12 rounded-full">{t.skip}</Button><Button onClick={nextMoment} className="h-12 rounded-full px-6">{momentIndex < lesson.moments.length - 1 ? t.next : t.toQuiz}<Arrow size={16} /></Button></div>
                 </> : <>
                   <div className="flex items-center gap-3"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-peach"><img src={farida.url} alt="" className="absolute -top-1 left-1/2 w-[85px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-primary">{t.questionTitle}</p><h3 className="mt-1 text-lg font-semibold leading-7">{ar ? lesson.question.arabic : lesson.question.english}</h3></div></div>
                   <div className="question-bubble relative my-5 rounded-[22px] border border-accent/60 bg-accent/20 px-5 py-5 text-center"><p className="text-lg font-semibold">{ar ? "اختار الإجابة الصح" : "Choose the correct answer"}</p></div>
-                  {lesson.question.questionClip && <Button variant="secondary" onClick={() => playFarida(lesson.question.questionClip!)} className="mb-4 w-full rounded-full"><Volume2 size={17} />{t.listenFarida}</Button>}
+                  {(lesson.question.questionClip || lesson.audio.quiz) && <Button variant="secondary" onClick={() => playEvent(lesson, "quiz", lesson.question.questionClip ?? "welcome", lesson.question.english, true)} className="mb-4 w-full rounded-full"><Volume2 size={17} />{t.listenFarida}</Button>}
                   <LessonAudio arabic={ar} text={lesson.question.choices[lesson.question.answer]} />
                   <div className="grid gap-2.5 sm:grid-cols-2" dir="ltr">
                     {lesson.question.choices.map((choice, i) => <Button key={choice} variant="outline" disabled={checked} onClick={() => setPick(i)} aria-pressed={pick === i} className={cn("min-h-14 h-auto justify-start gap-3 whitespace-normal rounded-2xl border-2 border-border bg-background px-3 py-3 text-start font-latin text-sm disabled:opacity-100", pick === i && "border-primary bg-primary/5 text-primary ring-1 ring-primary", checked && i === lesson.question.answer && "border-success bg-success-soft text-success", checked && pick === i && i !== lesson.question.answer && "border-destructive text-destructive")}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-current/20 bg-card text-xs">{checked && i === lesson.question.answer ? <Check size={14} /> : String.fromCharCode(65 + i)}</span>{choice}</Button>)}
                   </div>
-                  {checked && <div role="status" className={cn("mt-5 rounded-md p-4 text-sm", pick === lesson.question.answer ? "bg-success-soft text-success" : "bg-secondary/10 text-foreground")}><p className="flex items-center gap-2 font-semibold"><CheckCircle2 size={18} />{pick === lesson.question.answer ? t.right : t.wrong}</p>{pick !== lesson.question.answer && <p dir="ltr" className="mt-2 font-latin">{lesson.question.choices[lesson.question.answer]}</p>}<p className="mt-2 leading-6">{lesson.question.explanation[lang]}</p><div className="mt-3 flex flex-wrap gap-2"><Button variant="outline" size="sm" onClick={() => playFarida(lesson.question.answerClip)} className="rounded-full bg-card"><Volume2 size={14} />{t.hearAnswer}</Button>{pick === lesson.question.answer && lessonIndex < lessons.length - 1 && <Button size="sm" onClick={() => selectLesson(lessonIndex + 1)} className="rounded-full">{t.nextLesson}<Arrow size={14} /></Button>}{pick === lesson.question.answer && lessonIndex === lessons.length - 1 && <span className="text-xs font-semibold">{t.finished}</span>}</div></div>}
+                  {checked && <div role="status" className={cn("mt-5 rounded-md p-4 text-sm", pick === lesson.question.answer ? "bg-success-soft text-success" : "bg-secondary/10 text-foreground")}><p className="flex items-center gap-2 font-semibold"><CheckCircle2 size={18} />{pick === lesson.question.answer ? t.right : t.wrong}</p>{pick !== lesson.question.answer && <p dir="ltr" className="mt-2 font-latin">{lesson.question.choices[lesson.question.answer]}</p>}<p className="mt-2 leading-6">{lesson.question.explanation[lang]}</p><div className="mt-3 flex flex-wrap gap-2"><Button variant="outline" size="sm" onClick={() => playEvent(lesson, "answer", lesson.question.answerClip, lesson.question.choices[lesson.question.answer], true)} className="rounded-full bg-card"><Volume2 size={14} />{t.hearAnswer}</Button>{pick === lesson.question.answer && lessonIndex < lessons.length - 1 && <Button size="sm" onClick={() => selectLesson(lessonIndex + 1)} className="rounded-full">{t.nextLesson}<Arrow size={14} /></Button>}{pick === lesson.question.answer && lessonIndex === lessons.length - 1 && <span className="text-xs font-semibold">{t.finished}</span>}</div></div>}
                   <div className="mt-5 flex justify-end"><Button disabled={pick === null} onClick={checkAnswer} className="h-12 w-full rounded-full px-6 sm:w-auto">{checked ? t.again : t.check}{checked ? <Arrow size={16} /> : <Check size={16} />}</Button></div>
                 </>}
               </div>
