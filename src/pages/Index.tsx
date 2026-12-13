@@ -14,8 +14,7 @@ const copy = {
 };
 const choices = ["One coffee, please", "Where is the station?", "Good morning", "I am hungry"];
 const sceneIcons = [MessageCircle, Coffee, Headphones, BookOpen];
-const tileThemes = ["border-primary/25 bg-primary/10 text-primary hover:bg-primary/15", "border-secondary/25 bg-peach text-peach-foreground hover:bg-secondary/15", "border-sky-foreground/20 bg-sky text-sky-foreground", "border-lilac-foreground/20 bg-lilac text-lilac-foreground"];
-const iconThemes = ["bg-primary text-primary-foreground", "bg-secondary text-secondary-foreground", "bg-sky-foreground text-primary-foreground", "bg-lilac-foreground text-primary-foreground"];
+const tileThemes = ["border-primary/25 bg-muted text-primary hover:bg-primary/15", "border-secondary/30 bg-peach text-peach-foreground hover:bg-secondary/15", "border-sky-foreground/25 bg-sky text-sky-foreground", "border-lilac-foreground/25 bg-lilac text-lilac-foreground"];
 
 export default function Index() {
   const [lang, setLang] = useState<Lang>("ar");
@@ -77,26 +76,26 @@ export default function Index() {
         <div className="bg-primary/5">
         <section id="journey" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-7 md:px-8 md:py-9">
           <div className="mb-5 flex items-end justify-between gap-3"><div><p className="mb-2 text-xs font-semibold text-primary">{t.journeySub} · A1</p><h2 className="text-xl font-semibold sm:text-2xl">{t.journey}</h2></div><span className="hidden text-xs text-muted-foreground sm:block">{t.unit}</span></div>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-8 py-3 md:grid-cols-4 md:gap-x-8">
             {t.scenes.map((name, i) => {
               const Icon = sceneIcons[i];
-              return <Button key={name} variant="outline" disabled={i > 1} onClick={goLesson} className={cn("journey-tile h-auto min-h-[144px] flex-col items-start justify-between gap-3 whitespace-normal px-4 py-4 text-start disabled:opacity-100 sm:px-5", tileThemes[i])}><span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-lg", iconThemes[i])}><Icon size={20} /></span><span className="min-w-0"><span className="block text-base font-semibold">{name}</span><span className="mt-1 block text-xs font-normal opacity-80">{t.statuses[i]}</span></span>{i > 1 ? <LockKeyhole size={14} className="absolute end-4 top-4 opacity-65" /> : <Chevron size={17} className="absolute end-4 top-5" />}</Button>;
+              return <div key={name} className="flex min-w-0 flex-col items-center text-center"><div className="lesson-balloon mb-7"><Button variant="outline" disabled={i > 1} onClick={goLesson} aria-label={`${name} · ${t.statuses[i]}`} className={cn("balloon-button relative h-full w-full flex-col gap-3 whitespace-normal rounded-full border-2 p-4 disabled:opacity-100", tileThemes[i])}><Icon size={38} strokeWidth={1.6} /><span className="text-base font-semibold">{name}</span><span className="absolute end-3 top-4 flex h-6 w-6 items-center justify-center rounded-full bg-card/80">{i > 1 ? <LockKeyhole size={12} /> : <Chevron size={14} />}</span></Button></div><span className={cn("text-xs font-medium", i > 1 ? "text-muted-foreground" : "text-primary")}>{t.statuses[i]}</span></div>;
             })}
           </div>
         </section>
 
         <section id="scene" className="mx-auto grid max-w-6xl scroll-mt-6 gap-6 px-5 pb-12 md:grid-cols-[1.6fr_1fr] md:px-8">
-          <div className="lesson-card overflow-hidden rounded-lg border bg-card">
-            <div className="flex items-center justify-between gap-3 border-b border-secondary/15 bg-peach px-5 py-4"><h2 className="flex items-center gap-2 font-semibold"><Coffee size={19} className="text-secondary" />{t.scene}</h2><span className="text-xs text-muted-foreground">{t.sample}</span></div>
+          <div className="lesson-card overflow-hidden rounded-[28px] border-2 border-primary/15 bg-card">
+            <div className="flex items-center justify-between gap-3 bg-muted px-5 py-5 sm:px-7"><div className="flex items-center gap-3"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-accent-foreground"><Coffee size={25} /></span><div><p className="mb-1 text-xs text-primary">{t.sample}</p><h2 className="text-lg font-semibold">{t.scene}</h2></div></div><Sparkles size={24} className="shrink-0 text-primary" /></div>
             <div className="px-5 py-6 sm:px-7">
-              <p className="text-xs text-primary">{t.lesson}</p><h3 className="mt-2 text-lg font-semibold">{t.question}</h3>
-              <div className="my-5 rounded-md bg-accent/20 p-4"><p dir="rtl" className="font-body text-lg font-semibold">«{t.phrase}»</p></div>
+              <div className="flex items-center gap-3"><div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-peach"><img src={farida.url} alt="" className="absolute -top-1 left-1/2 w-[85px] max-w-none -translate-x-1/2" /></div><div><p className="text-xs text-primary">{t.lesson}</p><h3 className="mt-1 text-lg font-semibold">{t.question}</h3></div></div>
+              <div className="question-bubble relative my-5 rounded-[22px] border border-accent/60 bg-accent/20 px-5 py-6 text-center"><p dir="rtl" className="font-body text-lg font-semibold">«{t.phrase}»</p></div>
               <LessonAudio arabic={ar} />
               <div className="grid gap-2.5 sm:grid-cols-2" dir="ltr">
-                {choices.map((choice, i) => <Button key={choice} variant="outline" disabled={checked} onClick={() => setPick(i)} aria-pressed={pick === i} className={cn("h-12 justify-start whitespace-normal border-border bg-card px-3 text-start font-latin text-sm disabled:opacity-100", pick === i && "border-primary bg-primary/5 text-primary ring-1 ring-primary", checked && i === 0 && "border-success bg-success-soft text-success", checked && pick === i && i !== 0 && "border-destructive text-destructive")}><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-current/20 text-xs">{checked && i === 0 ? <Check size={14} /> : String.fromCharCode(65 + i)}</span>{choice}</Button>)}
+                {choices.map((choice, i) => <Button key={choice} variant="outline" disabled={checked} onClick={() => setPick(i)} aria-pressed={pick === i} className={cn("min-h-14 h-auto justify-start gap-3 whitespace-normal rounded-2xl border-2 border-border bg-background px-3 py-3 text-start font-latin text-sm disabled:opacity-100", pick === i && "border-primary bg-primary/5 text-primary ring-1 ring-primary", checked && i === 0 && "border-success bg-success-soft text-success", checked && pick === i && i !== 0 && "border-destructive text-destructive")}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-current/20 bg-card text-xs">{checked && i === 0 ? <Check size={14} /> : String.fromCharCode(65 + i)}</span>{choice}</Button>)}
               </div>
               {checked && <div role="status" className={cn("mt-5 rounded-md p-4 text-sm", pick === 0 ? "bg-success-soft text-success" : "bg-secondary/10 text-foreground")}><p className="flex items-center gap-2 font-semibold"><CheckCircle2 size={18} />{pick === 0 ? t.right : t.wrong}</p>{pick !== 0 && <p dir="ltr" className="mt-2 font-latin">One coffee, please</p>}<p className="mt-2 leading-6">{t.explanation}</p></div>}
-              <div className="mt-5 flex justify-end"><Button disabled={pick === null} onClick={() => { if (checked) { setChecked(false); setPick(null); setCelebrating(false); } else { setChecked(true); setCelebrating(pick === 0); } }} className="h-11 px-6">{checked ? t.again : t.check}{checked ? <Arrow size={16} /> : <Check size={16} />}</Button></div>
+              <div className="mt-5 flex justify-end"><Button disabled={pick === null} onClick={() => { if (checked) { setChecked(false); setPick(null); setCelebrating(false); } else { setChecked(true); setCelebrating(pick === 0); } }} className="h-12 w-full rounded-full px-6 sm:w-auto">{checked ? t.again : t.check}{checked ? <Arrow size={16} /> : <Check size={16} />}</Button></div>
             </div>
           </div>
           <aside className="flex flex-col justify-center border-t-2 border-accent py-6 md:px-5">

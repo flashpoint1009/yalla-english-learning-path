@@ -5,3 +5,5 @@
 - [x] Enlarge Farida and enrich lesson section colors.
 - [x] Add side-screen celebration for correct answers and verify correct/wrong/retry flows.
 - [x] Add device voice and accent selection, verify playback selection and unavailable voice states.
+- [x] Replace rectangular lesson tiles with cheerful balloon circles and refresh the sample exercise.
+- [x] Add an optional softer Farida voice tone and verify voice/accent playback.

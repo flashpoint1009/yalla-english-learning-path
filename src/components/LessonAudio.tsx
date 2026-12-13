@@ -15,6 +15,7 @@ export default function LessonAudio({ arabic }: { arabic: boolean }) {
   const [voiceId, setVoiceId] = useState("");
   const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
+  const [softTone, setSoftTone] = useState(true);
   const supported = typeof window !== "undefined" && "speechSynthesis" in window;
   const matching = voices.filter(v => v.lang.toLowerCase().replace("_", "-") === accent.toLowerCase());
   const selected = matching.find(v => v.voiceURI === voiceId) ?? matching[0];
@@ -41,6 +42,7 @@ export default function LessonAudio({ arabic }: { arabic: boolean }) {
     utterance.voice = selected;
     utterance.lang = accent;
     utterance.rate = 0.8;
+    utterance.pitch = softTone ? 1.25 : 1;
     utterance.onend = () => setPlaying(false);
     utterance.onerror = event => { setPlaying(false); if (event.error !== "canceled" && event.error !== "interrupted") setError(true); };
     setPlaying(true);
@@ -62,6 +64,10 @@ export default function LessonAudio({ arabic }: { arabic: boolean }) {
             <SelectContent>{matching.map(v => <SelectItem key={v.voiceURI} value={v.voiceURI}>{v.name}</SelectItem>)}</SelectContent>
           </Select>
         </div>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <Button variant={softTone ? "default" : "outline"} size="sm" aria-pressed={softTone} onClick={() => { stop(); setSoftTone(value => !value); }} className="rounded-full"><Volume2 size={14} />{arabic ? "نبرة فريدة الناعمة" : "Farida’s soft tone"}</Button>
+        <span className="text-[11px] text-muted-foreground">{arabic ? "نبرة أعلى للصوت المتاح، مش تسجيل طفلة." : "A higher tone for the available voice, not a child recording."}</span>
       </div>
       <div className="mt-3 flex items-center justify-between gap-3">
         <p className="text-[11px] leading-5 text-muted-foreground">{arabic ? "الأصوات واللكنات حسب المتاح على جهازك." : "Voices and accents depend on your device."}</p>

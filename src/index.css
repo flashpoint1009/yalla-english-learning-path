@@ -50,6 +50,13 @@
   .brand { font-family: 'Lalezar', sans-serif; }
   .journey-tile { position: relative; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease; }
   .journey-tile:hover:not(:disabled) { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+  .lesson-balloon { position: relative; width: min(100%, 166px); aspect-ratio: 1; }
+  .lesson-balloon::after { content: ''; position: absolute; top: 100%; left: 50%; height: 22px; width: 13px; border-inline-start: 1px solid hsl(var(--primary) / .3); border-radius: 50%; transform: rotate(-12deg); }
+  .balloon-button { box-shadow: inset 0 -7px 0 hsl(var(--foreground) / .025); transition: transform .25s ease, box-shadow .25s ease; }
+  .balloon-button > svg { width: 38px; height: 38px; }
+  .balloon-button::before { content: ''; position: absolute; top: 15px; left: 30px; width: 24px; height: 10px; border-radius: 50%; background: hsl(var(--card) / .65); transform: rotate(-35deg); }
+  .balloon-button:hover:not(:disabled) { transform: translateY(-5px) rotate(-3deg); box-shadow: var(--shadow-soft); }
+  .question-bubble::before { content: ''; position: absolute; top: -7px; inset-inline-start: 24px; width: 13px; height: 13px; background: hsl(var(--card)); border-inline-start: 1px solid hsl(var(--accent) / .6); border-top: 1px solid hsl(var(--accent) / .6); transform: rotate(45deg); }
   .celebration { position: fixed; right: 0; bottom: 80px; width: 235px; height: 300px; z-index: 50; pointer-events: none; animation: celebrate-enter .5s cubic-bezier(.2,.9,.3,1.15) both; }
   .celebration-portrait { position: absolute; right: -10px; bottom: 0; width: 180px; height: 230px; overflow: hidden; }
   .celebration-portrait img { width: 230px; max-width: none; position: absolute; top: 0; left: -25px; filter: drop-shadow(0 5px 5px hsl(var(--foreground) / .12)); animation: celebrate-bounce .9s ease-in-out .5s 3; }
@@ -87,4 +94,6 @@
   .farida-character, .celebration, .celebration-portrait img { animation: none; }
   .celebration-confetti { display: none; }
   .journey-tile:hover:not(:disabled) { transform: none; }
+  .balloon-button { transition: none; }
+  .balloon-button:hover:not(:disabled) { transform: none; }
 }

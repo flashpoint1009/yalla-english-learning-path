@@ -10,7 +10,7 @@ const voices = [
 window.audioCalls=[];
 Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>voices,
 addEventListener:()=>{},removeEventListener:()=>{},cancel:()=>{},
-speak:u=>window.audioCalls.push({lang:u.lang,voice:u.voice.voiceURI,text:u.text})}});
+speak:u=>window.audioCalls.push({lang:u.lang,voice:u.voice.voiceURI,text:u.text,pitch:u.pitch})}});
 window.SpeechSynthesisUtterance=class { constructor(text){this.text=text;} };
 })();"""
 
@@ -33,7 +33,7 @@ class LessonAudioTests(unittest.TestCase):
         self.page.goto('http://localhost:8080/',wait_until='networkidle')
         self.choose('الصوت','British Oliver')
         self.page.get_by_role('button',name='اسمع الجملة',exact=True).click()
-        self.assertEqual(self.page.evaluate('audioCalls.at(-1)'),{'lang':'en-GB','voice':'gb2','text':'One coffee, please'})
+        self.assertEqual(self.page.evaluate('audioCalls.at(-1)'),{'lang':'en-GB','voice':'gb2','text':'One coffee, please','pitch':1.25})
         self.choose('اللكنة','أمريكية')
         self.page.get_by_role('button',name='اسمع الجملة',exact=True).click()
         self.assertEqual(self.page.evaluate('audioCalls.at(-1).voice'),'us1')
@@ -49,6 +49,14 @@ class LessonAudioTests(unittest.TestCase):
         self.page.goto('http://localhost:8080/',wait_until='networkidle')
         self.assertTrue(self.page.get_by_role('button',name='اسمع الجملة',exact=True).is_disabled())
         self.assertTrue(self.page.get_by_role('combobox',name='اللكنة',exact=True).is_disabled())
+
+    def test_soft_tone_can_be_disabled_without_changing_accent(self):
+        self.page.add_init_script(VOICES)
+        self.page.goto('http://localhost:8080/',wait_until='networkidle')
+        self.page.get_by_role('button',name='نبرة فريدة الناعمة',exact=True).click()
+        self.page.get_by_role('button',name='اسمع الجملة',exact=True).click()
+        self.assertEqual(self.page.evaluate('audioCalls.at(-1).pitch'),1)
+        self.assertEqual(self.page.evaluate('audioCalls.at(-1).lang'),'en-GB')
 
     def test_unavailable_accents_disabled(self):
         self.page.add_init_script(VOICES.replace('getVoices:()=>voices',"getVoices:()=>voices.filter(v=>v.lang==='en-GB')"))
