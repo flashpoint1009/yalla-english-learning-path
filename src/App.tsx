@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Builder from "./pages/Builder";
+import StudioGate from "@/components/StudioGate";
 import { StudioProvider } from "@/lib/studioStore";
 import { HelmetProvider } from "react-helmet-async";
 import PageMetadata from "@/components/PageMetadata";
@@ -21,7 +22,7 @@ const App = () => (
         <PageMetadata />
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/builder" element={<Builder />} />
+          <Route path="/builder" element={<StudioGate><Builder /></StudioGate>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

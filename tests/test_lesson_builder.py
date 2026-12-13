@@ -11,7 +11,7 @@ class LessonBuilderTests(unittest.TestCase):
         self.p = sync_playwright().start()
         self.browser = self.p.chromium.launch(headless=True)
         self.page = self.browser.new_page(viewport={'width': 746, 'height': 674})
-        self.page.add_init_script("""window.played=[]; const NativeAudio=window.Audio;
+        self.page.add_init_script("""sessionStorage.setItem("farida-studio-unlocked","1"); window.played=[]; const NativeAudio=window.Audio;
         window.Audio=class extends NativeAudio { constructor(src){super(src);this.onplay=()=>window.played.push(src);} };""")
         self.page.goto('http://localhost:8080/builder', wait_until='networkidle')
 

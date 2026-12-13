@@ -88,8 +88,7 @@ export default function Index() {
       <header className="border-b bg-card">
         <div className="mx-auto flex h-[76px] max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
           <a href="#" className="flex items-center gap-2.5" aria-label={t.brand}>
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary"><Sparkles size={23} /></span>
-            <span className={cn("text-4xl leading-none text-primary", ar ? "brand" : "font-bold text-3xl")}>{t.brand}</span>
+                        <span className={cn("text-4xl leading-none text-primary", ar ? "brand" : "font-bold text-3xl")}>{t.brand}</span>
             <span className="ms-3 hidden text-xs text-muted-foreground md:block">{t.tag}</span>
           </a>
           <nav className="hidden items-center gap-7 text-sm sm:flex">
@@ -131,11 +130,11 @@ export default function Index() {
         <div className="bg-primary/5">
           <section id="journey" className="mx-auto max-w-6xl scroll-mt-6 px-5 py-7 md:px-8 md:py-9">
             <div className="mb-5 flex items-end justify-between gap-3"><div><p className="mb-2 text-xs font-semibold text-primary">{t.journeySub} · A1</p><h2 className="text-xl font-semibold sm:text-2xl">{t.journey}</h2></div><span className="hidden text-xs text-muted-foreground sm:block">{lessons.length === 5 ? t.unit : ar ? `${lessons.length} مواقف من يوم فريدة` : `${lessons.length} scenes from Farida’s day`}</span></div>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-8 py-3 sm:grid-cols-3 md:grid-cols-5 md:gap-x-5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
               {lessons.map((item, i) => {
                 const Icon = sceneIcons[i % sceneIcons.length];
                 const selected = lessonIndex === i;
-                return <div key={item.id} className="flex min-w-0 flex-col items-center text-center"><div className="lesson-balloon mb-7"><Button variant="outline" onClick={() => selectLesson(i)} aria-pressed={selected} aria-label={`${item.title[lang]} · ${t.statuses[i] ?? item.subtitle[lang]}`} className={cn("balloon-button relative h-full w-full flex-col gap-2 whitespace-normal rounded-full border-2 p-3", tileThemes[i % tileThemes.length], selected && "ring-4 ring-primary/20")}><Icon size={34} strokeWidth={1.6} /><span className="text-sm font-semibold leading-5">{item.title[lang]}</span><span className="absolute end-3 top-4 flex h-6 w-6 items-center justify-center rounded-full bg-card/80"><Chevron size={14} /></span></Button></div><span className={cn("text-xs font-medium", selected ? "text-primary" : "text-muted-foreground")}>{t.statuses[i] ?? item.subtitle[lang]}</span></div>;
+                return <Button key={item.id} variant="outline" onClick={() => selectLesson(i)} aria-pressed={selected} aria-label={`${item.title[lang]} · ${t.statuses[i] ?? item.subtitle[lang]}`} className={cn("h-auto min-w-0 flex-col items-start gap-3 whitespace-normal rounded-2xl border p-4 text-start", tileThemes[i % tileThemes.length], selected && "ring-2 ring-primary")}><span className="flex w-full items-center justify-between"><Icon size={22} strokeWidth={1.8} /><span className="text-xs opacity-70">{i + 1}</span></span><span className="text-sm font-semibold leading-5">{item.title[lang]}</span><span className="text-xs font-medium opacity-75">{t.statuses[i] ?? item.subtitle[lang]}</span></Button>;
               })}
             </div>
           </section>
