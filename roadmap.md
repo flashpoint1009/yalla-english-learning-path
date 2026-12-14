@@ -20,3 +20,5 @@
 - [ ] Verify actual APK installation and audible delivery on Android (requires Android SDK/device outside this sandbox).
 - [x] Build installable Android APK from this sandbox and hand it to the user.
 - [x] Set Farida as the Android launcher icon and the browser favicon.
+- [x] Android app works offline (recordings + pictures bundled)
+- [ ] Record and add lessons 6–10 (waiting on Farida's recordings)

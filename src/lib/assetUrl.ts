@@ -1,7 +1,6 @@
-// Farida's recordings and photos stay on the published site; a native build only
-// bundles the app code, so relative asset paths must be resolved against that origin.
-const PUBLISHED_ORIGIN = "https://farida.storhup.com";
-
+// Farida's recordings and pictures live at /__l5e/... on the website, and the
+// Android build copies the same files into the app (scripts/prepare-offline-assets.mjs),
+// so one relative path works online in the browser and offline inside the app.
 export function isNativeApp(): boolean {
   if (typeof window === "undefined") return false;
   const capacitor = (window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
@@ -9,5 +8,5 @@ export function isNativeApp(): boolean {
 }
 
 export function assetUrl(path: string): string {
-  return isNativeApp() ? new URL(path, PUBLISHED_ORIGIN).href : path;
+  return path;
 }

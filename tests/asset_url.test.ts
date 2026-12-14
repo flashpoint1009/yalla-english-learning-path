@@ -14,9 +14,9 @@ describe("Farida asset URLs", () => {
     expect(assetUrl(RELATIVE)).toBe(RELATIVE);
   });
 
-  test("native build resolves the path against the published site", () => {
+  test("native build uses the copy bundled inside the app", () => {
     setWindow({ Capacitor: { isNativePlatform: () => true } });
     expect(isNativeApp()).toBe(true);
-    expect(assetUrl(RELATIVE)).toBe(`https://farida.storhup.com${RELATIVE}`);
+    expect(assetUrl(RELATIVE)).toBe(RELATIVE);
   });
 });

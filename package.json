@@ -9,8 +9,8 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "capacitor:sync:before": "node scripts/prepare-android-audio.mjs",
-    "capacitor:copy:before": "node scripts/prepare-android-audio.mjs",
+    "capacitor:sync:before": "node scripts/prepare-android-audio.mjs && node scripts/prepare-offline-assets.mjs",
+    "capacitor:copy:before": "node scripts/prepare-android-audio.mjs && node scripts/prepare-offline-assets.mjs",
     "android:sync": "npm run build && npx cap sync android",
     "android:open": "npx cap open android",
     "test:notifications": "bun test tests/native_notifications.test.ts"
